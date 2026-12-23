@@ -1,0 +1,106 @@
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{@root/item/system/capacites/selected/borealis/label}} : {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.BOREALIS.SUPPORT.Label"}}
+    </h4>
+    <textarea data-capacite="borealis" data-type="descriptionESupport" data-evolution="true" data-min="120" data-key="{{key}}" style="height:{{textarea.descriptionESupport}}px;" name="{{path}}.support.description">{{support.description}}</textarea>
+    <h4>{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.BOREALIS.SUPPORT.Base"}}</span>
+        <input type="number"  name="{{path}}.support.energie.base" value="{{support.energie.base}}"
+
+        />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.BOREALIS.SUPPORT.Allie"}}</span>
+        <input type="number"  name="{{path}}.support.energie.allie" value="{{support.energie.allie}}"
+
+        />
+    </label>
+    <label class="selectWithLabel separation">
+        <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+        <select name="{{path}}.support.activation">
+            {{selectOptions (getList 'activationcapacites') selected=support.activation localize=true}}
+        </select>
+    </label>
+    <div class="textareaWithLabel">
+        <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+        <textarea data-capacite="borealis" data-type="dureeESupport" data-evolution="true" data-min="50" data-key="{{key}}" style="height:{{textarea.dureeESupport}}px;" name="{{path}}.support.duree">{{support.duree}}</textarea>
+    </div>
+</div>
+
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{@root/item/system/capacites/selected/borealis/label}} : {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.BOREALIS.OFFENSIF.Label"}}
+    </h4>
+    <textarea data-capacite="borealis" data-type="descriptionEOffensif" data-evolution="true" data-min="85" data-key="{{key}}" style="height:{{textarea.descriptionEOffensif}}px;" name="{{path}}.offensif.description">{{offensif.description}}</textarea>
+    <label class="inputWithLabel simpleSeparation">
+        <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+        <input type="number"  name="{{path}}.offensif.energie" value="{{offensif.energie}}"/>
+    </label>
+    <div>
+        <div class="diceSpanWithLabel">
+            <span class="label">{{localize "KNIGHT.AUTRE.Degats"}}</span>
+            <div>
+                <input type="number"  name="{{path}}.offensif.degats.dice" value="{{offensif.degats.dice}}"
+
+                />
+                <span class="dice">D6</span>
+            </div>
+        </div>
+        <div class="diceSpanWithLabel">
+            <span class="label">{{localize "KNIGHT.AUTRE.Violence"}}</span>
+            <div>
+                <input type="number"  name="{{path}}.offensif.violence.dice" value="{{offensif.violence.dice}}"
+
+                />
+                <span class="dice">D6</span>
+            </div>
+        </div>
+    </div>
+    <label class="selectWithLabel">
+        <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+        <select name="{{path}}.offensif.activation">
+            {{selectOptions (getList 'activationcapacites') selected=offensif.activation localize=true}}
+        </select>
+    </label>
+    <label class="selectWithLabel">
+        <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+        <select name="{{path}}.offensif.portee">
+            {{selectOptions (getList 'portee') selected=offensif.portee localize=true}}
+        </select>
+    </label>
+    <div class="textareaWithLabel">
+        <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+        <textarea data-capacite="borealis" data-type="dureeEOffensif" data-evolution="true" data-min="50" data-key="{{key}}" style="height:{{textarea.dureeEOffensif}}px;" name="{{path}}.offensif.duree">{{offensif.duree}}</textarea>
+    </div>
+    {{~> knight.armure.capacites.common.effects
+        liste=offensif.effets.liste
+        type='borealis'
+        path=(concat "evolutions.liste." key ".capacites.borealis.offensif.effets")}}
+</div>
+
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{@root/item/system/capacites/selected/borealis/label}} : {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.BOREALIS.UTILITAIRE.Label"}}
+    </h4>
+    <textarea data-capacite="borealis" data-type="descriptionEUtilitaire" data-min="150" data-evolution="true" data-key="{{key}}" style="height:{{textarea.descriptionEUtilitaire}}px;" name="{{path}}.utilitaire.description">{{utilitaire.description}}</textarea>
+    <label class="inputWithLabel simpleSeparation">
+        <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+        <input type="number"  name="{{path}}.utilitaire.energie" value="{{utilitaire.energie}}"
+
+        />
+    </label>
+    <label class="selectWithLabel separation">
+        <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+        <select name="{{path}}.utilitaire.activation">
+            {{selectOptions (getList 'activationcapacites') selected=utilitaire.activation localize=true}}
+        </select>
+    </label>
+    <div class="textareaWithLabel">
+        <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+        <textarea data-capacite="borealis" data-type="dureeEUtilitaire" data-min="50" data-evolution="true" data-key="{{key}}" style="height:{{textarea.dureeEUtilitaire}}px;" name="{{path}}.utilitaire.duree">{{utilitaire.duree}}</textarea>
+    </div>
+</div>

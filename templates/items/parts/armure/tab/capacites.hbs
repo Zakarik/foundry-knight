@@ -1,6 +1,6 @@
 <div class="{{tabs.capacites.cssClass}}" data-group="primary" data-tab="capacites">
-  <h2 class="header js-toggler">
-    <i class="far fa-minus-square"></i>
+  <h2 class="header">
+    {{~> knight.jsToggle inverted=true}}
     {{localize "KNIGHT.CAPACITES.Label"}}
   </h2>
   <div class="add">
@@ -22,6 +22,10 @@
   </div>
 
   {{#each (prepareArmorCapacity systemData.capacites.selected)}}
-    {{~> (concat "knight.armure.capacites." id) path=(concat "system.capacites.selected." id)}}
+    {{#if personnalise}}
+      {{~> knight.armure.capacites.personnalise path=(concat "system.capacites.selected.personnalise." id)}}
+    {{else}}
+      {{~> (concat "knight.armure.capacites." id) path=(concat "system.capacites.selected." id)}}
+    {{/if}}
   {{/each}}
 </div>

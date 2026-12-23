@@ -1,0 +1,240 @@
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{@root/item/system/capacites/selected/morph/label}}
+    </h4>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+        <input type="number"  name="{{path}}.energie" value="{{energie}}"
+
+        />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.LATERAL.Espoir"}}</span>
+        <input type="number"  name="{{path}}.espoir" value="{{espoir}}"
+
+        />
+    </label>
+    <label class="selectWithLabel">
+        <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+        <select name="{{path}}.activation">
+            {{selectOptions (getList 'activationsimple') selected=activation localize=true}}
+        </select>
+    </label>
+    <div class="textareaWithLabel">
+        <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+        <textarea data-capacite="morph" data-type="duree" data-min="50" data-key="{{key}}" data-evolution="true" style="height:{{textarea.duree}}px;" name="{{path}}.duree">{{duree}}</textarea>
+    </div>
+    <label class="inputWithLabel separation">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.MORPH.NbreCapacites"}}</span>
+        <input type="number"  name="{{path}}.capacites" value="{{capacites}}"
+
+        />
+    </label>
+</div>
+
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.MORPH.CAPACITES.VOL.Label"}}
+    </h4>
+    <textarea data-capacite="morph" data-type="vol" data-min="130" data-key="{{key}}" data-evolution="true" style="height:{{textarea.vol}}px;" name="{{path}}.vol.description">{{vol.description}}</textarea>
+</div>
+
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.MORPH.CAPACITES.PHASE.Label"}}
+    </h4>
+    <textarea data-capacite="morph" data-type="phase" data-min="115" style="height:{{textarea.phase}}px;" name="{{path}}.phase.description">{{phase.description}}</textarea>
+    <label class="inputWithLabel simpleSeparation">
+        <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+        <input type="number"  name="{{path}}.phase.energie" value="{{phase.energie}}"
+
+        />
+    </label>
+    <label class="selectWithLabel">
+        <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+        <select name="{{path}}.phase.activation">
+            {{selectOptions (getList 'activationsimple') selected=phase.activation localize=true}}
+        </select>
+    </label>
+    <div class="textareaWithLabel">
+        <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+        <textarea data-capacite="morph" data-type="phaseDuree" data-min="50" style="height:{{textarea.phaseDuree}}px;" name="{{path}}.phase.duree">{{phase.duree}}</textarea>
+    </div>
+    <button type="action" class="{{#if phase.niveau2.acces}}selected{{/if}} {{#unless phase.niveau2.acces}}noBorderBottom{{/unless}}"
+    data-type="morph" data-key="{{key}}" data-subtype="phase" data-anothersubtype="niveau2" data-name="acces" data-value="{{phase.niveau2.acces}}">
+        {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.MORPH.CAPACITES.PHASE.Niveau2"}}
+    </button>
+    {{#if phase.niveau2.acces}}
+        <label class="inputWithLabel noSeparation">
+            <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+            <input type="number"  name="{{path}}.phase.niveau2.energie" value="{{phase.niveau2.energie}}"
+            
+            />
+        </label>
+        <label class="selectWithLabel">
+            <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+            <select name="{{path}}.phase.niveau2.activation" >
+                {{selectOptions (getList 'activationsimple') selected=phase.niveau2.activation localize=true}}
+            </select>
+        </label>
+        <div class="textareaWithLabel">
+            <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+            <textarea data-capacite="morph" data-type="phaseDuree2" data-min="50" style="height:{{textarea.phaseDuree2}}px;" name="{{path}}.phase.niveau2.duree" >{{phase.niveau2.duree}}</textarea>
+        </div>
+    {{/if}}
+</div>
+
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.MORPH.CAPACITES.ETIREMENT.Label"}}
+    </h4>
+    <textarea data-capacite="morph" data-type="etirement" data-min="130" data-key="{{key}}" data-evolution="true" style="height:{{textarea.etirement}}px;" name="{{path}}.etirement.description">{{etirement.description}}</textarea>
+    <div class="textareaWithLabel simpleSeparation">
+        <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+        <textarea name="{{path}}.etirement.portee"
+        data-capacite="morph" data-type="etirementPortee" data-min="50" style="height:{{textarea.etirementPortee}}px;"
+       >{{etirement.portee}}</textarea>
+    </div>
+    <label class="inputWithLabel separation absolute">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.MORPH.CAPACITES.ETIREMENT.Bonus"}}</span>
+        <input type="number"  name="{{path}}.etirement.bonus" value="{{etirement.bonus}}"
+
+        />
+    </label>
+</div>
+
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.MORPH.CAPACITES.METAL.Label"}}
+    </h4>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.BONUS.ChampDeForce"}}</span>
+        <input type="number"  name="{{path}}.metal.bonus.champDeForce" value="{{metal.bonus.champDeForce}}"
+
+        />
+    </label>
+</div>
+
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.MORPH.CAPACITES.FLUIDE.Label"}}
+    </h4>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.BONUS.Defense"}}</span>
+        <input type="number"  name="{{path}}.fluide.bonus.defense" value="{{fluide.bonus.defense}}" />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.BONUS.Reaction"}}</span>
+        <input type="number"  name="{{path}}.fluide.bonus.reaction" value="{{fluide.bonus.reaction}}" />
+    </label>
+</div>
+
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.MORPH.CAPACITES.POLYMORPHIE.Label"}}
+    </h4>
+    <textarea data-capacite="morph" data-type="polymorphie" data-min="50" data-key="{{key}}" data-evolution="true" style="height:{{textarea.polymorphie}}px;" name="{{path}}.polymorphie.description">{{polymorphie.description}}</textarea>
+    <h4 class="header">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.MORPH.CAPACITES.POLYMORPHIE.Griffe"}}</h4>
+    <label class="selectWithLabel">
+        <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+        <select name="{{path}}.polymorphie.griffe.portee">
+            {{selectOptions (getList 'portee') selected=polymorphie.griffe.portee localize=true}}
+        </select>
+    </label>
+    <div>
+        <div class="diceSpanWithLabel">
+            <span class="label">{{localize "KNIGHT.AUTRE.Degats"}}</span>
+            <div>
+                <input type="number"  name="{{path}}.polymorphie.griffe.degats.dice" value="{{polymorphie.griffe.degats.dice}}"
+
+                />
+                <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6</span>
+            </div>
+        </div>
+        <div class="diceSpanWithLabel">
+            <span class="label">{{localize "KNIGHT.AUTRE.Violence"}}</span>
+            <div>
+                <input type="number"  name="{{path}}.polymorphie.griffe.violence.dice" value="{{polymorphie.griffe.violence.dice}}"
+
+                />
+                <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6</span>
+            </div>
+        </div>
+    </div>
+    {{~> knight.armure.capacites.common.effects
+        liste=polymorphie.griffe.effets.liste
+        type='morph_griffe'
+        path=(concat "evolutions.liste." key ".capacites.morph.polymorphie.griffe.effets")}}
+
+    <h4 class="header">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.MORPH.CAPACITES.POLYMORPHIE.Lame"}}</h4>
+    <label class="selectWithLabel">
+        <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+        <select name="{{path}}.polymorphie.lame.portee">
+            {{selectOptions (getList 'portee') selected=polymorphie.lame.portee localize=true}}
+        </select>
+    </label>
+
+    <div>
+        <div class="diceSpanWithLabel">
+            <span class="label">{{localize "KNIGHT.AUTRE.Degats"}}</span>
+            <div>
+                <input type="number"  name="{{path}}.polymorphie.lame.degats.dice" value="{{polymorphie.lame.degats.dice}}"
+
+                />
+                <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6</span>
+            </div>
+        </div>
+        <div class="diceSpanWithLabel">
+            <span class="label">{{localize "KNIGHT.AUTRE.Violence"}}</span>
+            <div>
+                <input type="number"  name="{{path}}.polymorphie.lame.violence.dice" value="{{polymorphie.lame.violence.dice}}"
+
+                />
+                <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6</span>
+            </div>
+        </div>
+    </div>
+    {{~> knight.armure.capacites.common.effects
+        liste=polymorphie.lame.effets.liste
+        type='morph_lame'
+        path=(concat "evolutions.liste." key ".capacites.morph.polymorphie.lame.effets")}}
+
+    <h4 class="header">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.MORPH.CAPACITES.POLYMORPHIE.Canon"}}</h4>
+    <label class="selectWithLabel">
+        <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+        <select name="{{path}}.polymorphie.canon.portee">
+            {{selectOptions (getList 'portee') selected=polymorphie.canon.portee localize=true}}
+        </select>
+    </label>
+    <div>
+        <div class="diceSpanWithLabel">
+            <span class="label">{{localize "KNIGHT.AUTRE.Degats"}}</span>
+            <div>
+                <input type="number"  name="{{path}}.polymorphie.canon.degats.dice" value="{{polymorphie.canon.degats.dice}}"
+
+                />
+                <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6</span>
+            </div>
+        </div>
+        <div class="diceSpanWithLabel">
+            <span class="label">{{localize "KNIGHT.AUTRE.Violence"}}</span>
+            <div>
+                <input type="number"  name="{{path}}.polymorphie.canon.violence.dice" value="{{polymorphie.canon.violence.dice}}"
+
+                />
+                <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6</span>
+            </div>
+        </div>
+    </div>
+    {{~> knight.armure.capacites.common.effects
+        liste=polymorphie.canon.effets.liste
+        type='morph_canon'
+        path=(concat "evolutions.liste." key ".capacites.morph.polymorphie.canon.effets")}}
+</div>

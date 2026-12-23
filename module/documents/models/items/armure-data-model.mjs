@@ -14,6 +14,7 @@ import ArmureAPI from "../../../utils/armureAPI.mjs";
 import { SOCKET } from "../../../utils/socketHandler.mjs";
 
 import { ArmureCapaciteDataModel } from "../parts/armure-capacite-data-model.mjs";
+import { ArmureEvolutionDataModel } from "../parts/armure-evolution-data-model.mjs";
 import { ArmureSpecialDataModel } from "../parts/armure-special-data-model.mjs";
 
 import ItemSpecialEffectsPathMixinModel from "../base/mixin-item-specialEffects-path-model.mjs";
@@ -248,14 +249,7 @@ export class ArmureDataModel extends ItemSpecialEffectsInternalMixinModel(BaseIt
           ],
         },
       ],
-      evolutions: [
-        "schema",
-        {
-          paliers: ["num", { initial: 0, nullable: false, integer: true }],
-          liste: ["obj", {}],
-          special: ["obj", {}],
-        },
-      ],
+      evolutions: ["embedded", ArmureEvolutionDataModel],
       archivage: ["obj", {}],
     };
 

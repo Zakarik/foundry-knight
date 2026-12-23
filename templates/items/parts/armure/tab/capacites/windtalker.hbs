@@ -1,0 +1,27 @@
+
+<div class="dataCapacity windtalker">
+    {{~> knight.armure.capacites.common.header}}
+
+    <fieldset class="mainData" {{ifThen softlock 'disabled' ''}}>
+        <div class="data">
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.LATERAL.Flux"}}</span>
+                <input type="number" name="{{path}}.flux" value="{{flux}}"/>
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+                <input type="number" name="{{path}}.energie" value="{{energie}}"/>
+            </label>
+            <label class="selectWithLabel">
+                <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                <select name="{{path}}.activation">
+                    {{selectOptions (getList 'activationsimple') selected=activation localize=true}}
+                </select>
+            </label>
+            <div class="textareaWithLabel">
+                <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                <textarea data-capacite="windtalker" data-type="duree" data-min="50" style="height:{{textarea.duree}}px;" name="{{path}}.duree">{{duree}}</textarea>
+            </div>
+        </div>
+    </fieldset>
+</div>

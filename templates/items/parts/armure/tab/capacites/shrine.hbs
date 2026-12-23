@@ -1,0 +1,60 @@
+
+<div class="dataCapacity shrine">
+    {{~> knight.armure.capacites.common.header}}
+
+    <fieldset class="mainData" {{ifThen softlock 'disabled' ''}}>
+        <div class="data">
+            <h4>{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.SHRINE.ENERGIE.Personnel"}}</span>
+                <input type="number" name="{{path}}.energie.personnel" value="{{energie.personnel}}"/>
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.SHRINE.ENERGIE.Distance"}}</span>
+                <input type="number" name="{{path}}.energie.distance" value="{{energie.distance}}"/>
+            </label>
+            {{~> knight.item.btnToggle
+                value=energie.acces6tours
+                path="capacites.selected.shrine.energie.acces6tours"
+                localize="KNIGHT.ITEMS.ARMURE.CAPACITES.SHRINE.ENERGIE.Acces6Tours"
+            }}
+            <label class="inputWithLabel" style="{{ifThen energie.acces6tours '' 'display:none;'}}">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.SHRINE.ENERGIE.Personnel6Tours"}}</span>
+                <input type="number" name="{{path}}.energie.personnel6tours" value="{{energie.personnel6tours}}"/>
+            </label>
+            <label class="inputWithLabel" style="{{ifThen energie.acces6tours '' 'display:none;'}}">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.SHRINE.ENERGIE.Distance6Tours"}}</span>
+                <input type="number" name="{{path}}.energie.distance6tours" value="{{energie.distance6tours}}"/>
+            </label>
+        </div>
+
+        <div class="data">
+            <label class="selectWithLabel">
+                <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                <select name="{{path}}.activation">
+                    {{selectOptions (getList 'activationsimple') selected=activation localize=true}}
+                </select>
+            </label>
+            <div class="textareaWithLabel">
+                <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                <textarea data-capacite="shrine" data-type="duree" data-min="50" style="height:{{textarea.duree}}px;" name="{{path}}.duree">{{duree}}</textarea>
+            </div>
+            <div class="textareaWithLabel">
+                <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+                <textarea data-capacite="shrine" data-type="portee" data-min="50" style="height:{{textarea.portee}}px;" name="{{path}}.portee">{{portee}}</textarea>
+            </div>
+            <label class="inputWithLabel forceDouble">
+                <span class="label">{{localize "KNIGHT.BONUS.ChampDeForce"}}</span>
+                <input type="number" name="{{path}}.champdeforce" value="{{champdeforce}}"/>
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.REQUIS.Force"}}</span>
+                <input type="number" name="{{path}}.requis.force" value="{{requis.force}}"/>
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.REQUIS.Chair"}}</span>
+                <input type="number" name="{{path}}.requis.chair" value="{{requis.chair}}"/>
+            </label>
+        </div>
+    </fieldset>
+</div>

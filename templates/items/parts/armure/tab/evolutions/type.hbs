@@ -1,0 +1,61 @@
+<div class="data">
+  <h4 class="header">
+    {{~> knight.jsToggle inverted=true}} {{@root/item/system/capacites/selected/type/label}}
+  </h4>
+  <label class="inputWithLabel">
+    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.TYPE.TypesPossedes"}}</span>
+    <input type="number" name="{{path}}.nbreType" value="{{nbreType}}" min="0" />
+  </label>
+  <h4 class="separation">{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+  <label class="inputWithLabel">
+    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.TYPE.ENERGIE.Tour"}}</span>
+    <input type="number" name="{{path}}.energie.tour" value="{{energie.tour}}" min="0" />
+  </label>
+  <label class="inputWithLabel">
+    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.TYPE.ENERGIE.Scene"}}</span>
+    <input type="number" name="{{path}}.energie.scene" value="{{energie.scene}}" min="0" />
+  </label>
+  <label class="selectWithLabel separation">
+    <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+    <select name="{{path}}.activation">
+      {{selectOptions (getList 'activationsimple') selected=activation localize=true}}
+    </select>
+  </label>
+  <div class="textareaWithLabel">
+    <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+    <textarea
+      name="{{path}}.duree"
+      data-capacite="type"
+      data-type="duree"
+      data-min="50"
+      data-evolution="true"
+      data-key="{{key}}"
+      style="height:{{textarea.duree}}px;"
+    >
+{{duree}}</textarea
+    >
+  </div>
+</div>
+
+{{#each type as | tKey type|}}
+<div class="data">
+  <h4 class="header">
+    {{~> knight.jsToggle inverted=true}} {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.TYPE.Label"}} :
+    {{getType type}}
+  </h4>
+  <h4 class="noSeparationBottom separationTop">{{localize "KNIGHT.BONUS.Overdrives"}}</h4>
+  <div class="triple">
+    {{#each tKey.liste as | lKey dType|}}
+    <label class="inputWithLabel">
+      <span class="label">{{getCarac dType}}</span>
+      <input
+        type="number"
+        name="{{path}}.type.{{type}}.liste.{{dType}}.value"
+        value="{{value}}"
+        min="0"
+      />
+    </label>
+    {{/each}}
+  </div>
+</div>
+{{/each}}

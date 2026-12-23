@@ -1,0 +1,43 @@
+<div class="dataCapacity sarcophage">
+
+    {{~> knight.armure.capacites.common.header}}
+
+    <fieldset class="mainData" {{ifThen softlock 'disabled' ''}}>
+        <div class="data">
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.SARCOPHAGE.Paliers"}}</span>
+                <input type="number" name="{{path}}.bonus.paliers" class="paliers" value="{{bonus.paliers}}"
+                min="0" />
+            </label>
+        </div>
+        <div class="data c2 table2">
+            <h4>
+                {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.SARCOPHAGE.Pg"}}
+            </h4>
+            <h4>
+                {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.SARCOPHAGE.Bonus"}}
+            </h4>
+            {{#each bonus.liste as | key bonus|}}
+                <div class="tableHeader {{ifThen @last 'last' ''}}">
+                    {{#if @last}}<span></span>{{/if}}
+                    <input type="number" name="{{../path}}.bonus.liste.{{bonus}}.pg.min" value="{{pg.min}}" min="0"/>
+                    {{#unless @last}}
+                    <span class="middle">-</span>
+
+                    <input type="number" name="{{../path}}.bonus.liste.{{bonus}}.pg.max" value="{{pg.max}}"
+                        min="{{pg.min}}"/>
+                    {{/unless}}
+                    {{#if @last}}
+                    <span class="last">+</span>
+                    {{/if}}
+                    <span class="label">{{localize "KNIGHT.AUTRE.PointGloire-short"}}</span>
+                    {{#if @last}}<span></span>{{/if}}
+                </div>
+
+                <textarea style="height:{{lookup ../textarea @bonus }}px"
+                    data-capacite="sarcophage" data-type="{{bonus}}" data-min="50"
+                    name="{{../path}}.bonus.liste.{{bonus}}.offert">{{offert}}</textarea>
+            {{/each}}
+        </div>
+    </fieldset>
+</div>

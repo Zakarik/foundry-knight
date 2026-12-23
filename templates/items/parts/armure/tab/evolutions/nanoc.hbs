@@ -1,0 +1,47 @@
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{@root/item/system/capacites/selected/nanoc/label}}
+    </h4>
+    <h4>{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.NANOC.ObjetBase"}}</span>
+        <input type="number"  name="{{path}}.energie.base"
+        value="{{energie.base}}"
+        min="0"
+        />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.NANOC.ObjetDetaille"}}</span>
+        <input type="number"  name="{{path}}.energie.detaille"
+        value="{{energie.detaille}}"
+        min="0"
+        />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.NANOC.ObjetMecanique"}}</span>
+        <input type="number"  name="{{path}}.energie.mecanique"
+        value="{{energie.mecanique}}"
+        min="0"
+        />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.AUTRE.Prolonger"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.NANOC.ParMinute"}}</span>
+        <input type="number"  name="{{path}}.energie.prolonger"
+        value="{{energie.prolonger}}"
+        min="0"
+        />
+    </label>
+    <label class="selectWithLabel separation">
+        <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+        <select name="{{path}}.activation" >
+            {{selectOptions (getList 'activationcapacites') selected=activation localize=true}}
+        </select>
+    </label>
+    <div class="textareaWithLabel">
+        <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+        <textarea name="{{path}}.duree"
+        data-capacite="nanoc" data-type="duree" data-min="50" data-key="{{key}}" data-evolution="true" style="height:{{textarea.duree}}px;"
+        >{{duree}}</textarea>
+    </div>
+</div>

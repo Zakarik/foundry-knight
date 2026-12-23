@@ -1,0 +1,125 @@
+
+<div class="dataCapacity longbow">
+    {{~> knight.armure.capacites.common.header}}
+
+    <fieldset class="mainData" {{ifThen softlock 'disabled' ''}}>
+        <div class="col">
+            <div class="data">
+                <h4>{{localize "KNIGHT.PORTEE.Label"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.PORTEE.Cout"}}</span>
+                    <input type="number" name="{{path}}.portee.energie" value="{{portee.energie}}"/>
+                </label>
+                <label class="selectWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.PORTEE.Min"}}</span>
+                    <select name="{{path}}.portee.min">
+                        {{selectOptions (getList 'porteerestreint') selected=portee.min localize=true}}
+                    </select>
+                </label>
+                <label class="selectWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.PORTEE.Max"}}</span>
+                    <select name="{{path}}.portee.max">
+                        {{selectOptions (getList 'porteerestreint') selected=portee.max localize=true}}
+                    </select>
+                </label>
+            </div>
+
+            <div class="data">
+                <h4>{{localize "KNIGHT.AUTRE.Degats"}}</h4>
+                {{#unless (hasSetting 'adl')}}
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.DEGATS.Cout"}}</span>
+                    <input type="number" name="{{path}}.degats.energie" value="{{degats.energie}}"/>
+                </label>
+                {{/unless}}
+                <label class="inputWithLabel">
+                    <span class="label">{{localize (ifThen (hasSetting 'adl') "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.Dice" "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.DEGATS.Min")}}</span>
+                    <input type="number" name="{{path}}.degats.min" value="{{degats.min}}"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize (ifThen (hasSetting 'adl') "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.Fixe" "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.DEGATS.Max")}}</span>
+                    <input type="number" name="{{concat path (ifThen (hasSetting 'adl') '.degats.adlfixe' '.degats.max')}}" value="{{ifThen (hasSetting 'adl') degats.adlfixe degats.max}}"/>
+                </label>
+            </div>
+
+            <div class="data">
+                <h4>{{localize "KNIGHT.AUTRE.Violence"}}</h4>
+                {{#unless (hasSetting 'adl')}}
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.VIOLENCE.Cout"}}</span>
+                    <input type="number" name="{{path}}.violence.energie" value="{{violence.energie}}"/>
+                </label>
+                {{/unless}}
+                <label class="inputWithLabel">
+                    <span class="label">{{localize (ifThen (hasSetting 'adl') "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.Dice" "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.VIOLENCE.Min")}}</span>
+                    <input type="number" name="{{path}}.violence.min" value="{{violence.min}}"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize (ifThen (hasSetting 'adl') "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.Fixe" "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.VIOLENCE.Max")}}</span>
+                    <input type="number" name="{{concat path (ifThen (hasSetting 'adl') '.violence.adlfixe' '.violence.max')}}" value="{{ifThen (hasSetting 'adl') violence.adlfixe violence.max}}"/>
+                </label>
+            </div>
+
+            <div class="data base">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Base"}}</h4>
+                {{~> knight.armure.capacites.common.effects
+                    liste=effets.base.liste
+                    type='longbow_base'
+                    path="capacites.selected.longbow.effets.base"}}
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="data">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Liste1"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Cout"}}</span>
+                    <input type="number" name="{{path}}.effets.liste1.energie" value="{{effets.liste1.energie}}"/>
+                </label>
+                {{~> knight.armure.capacites.common.effects
+                    liste=effets.liste1.liste
+                    type='longbow_liste1'
+                    path="capacites.selected.longbow.effets.liste1"}}
+            </div>
+
+            <div class="data">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Liste2"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Cout"}}</span>
+                    <input type="number" name="{{path}}.effets.liste2.energie" value="{{effets.liste2.energie}}"/>
+                </label>
+                {{~> knight.armure.capacites.common.effects
+                    liste=effets.liste2.liste
+                    type='longbow_liste2'
+                    path="capacites.selected.longbow.effets.liste2"}}
+            </div>
+
+            <div class="data liste3">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Liste3"}}</h4>
+                {{~> knight.item.btnToggle
+                    value=effets.liste3.acces
+                    path="capacites.selected.longbow.effets.liste3.acces"
+                    localize=(ifThen effets.liste3.acces "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.AccesL3" "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.NoAccesL3")
+                }}
+                <label class="inputWithLabel" style="{{ifThen effets.liste3.acces '' 'display:none;'}}">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Cout"}}</span>
+                    <input type="number" name="{{path}}.effets.liste3.energie" value="{{effets.liste3.energie}}"/>
+                </label>
+                <div style="{{ifThen effets.liste3.acces '' 'display:none;'}}">
+                    {{~> knight.armure.capacites.common.effects
+                        liste=effets.liste3.liste
+                        type='longbow_liste3'
+                        path="capacites.selected.longbow.effets.liste3"}}
+                </div>
+            </div>
+        </div>
+
+        <div class="data c2">
+            <h4 class="title">{{localize "KNIGHT.AMELIORATIONS.LABEL.DistanceLong"}}</h4>
+            {{~> knight.armure.capacites.common.effects
+                liste=distance.liste
+                type='longbow_distance'
+                path="capacites.selected.longbow.distance"}}
+        </div>
+    </fieldset>
+</div>

@@ -1,0 +1,69 @@
+<div class="data">
+    <h4 class="header">{{@root/item/system/special/selected/recolteflux/label}} : {{localize "KNIGHT.ITEMS.ARMURE.SPECIAL.RECOLTEFLUX.FLUXHORSCONFLIT.Label"}}</h4>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SPECIAL.RECOLTEFLUX.FLUXHORSCONFLIT.FluxParCreature"}}</span>
+        <input type="number"  name="system.evolutions.liste.{{key}}.special.recolteflux.horsconflit.base"
+        value="{{horsconflit.base}}"
+        min="0"
+         />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.AUTRE.Limite"}}</span>
+        <input type="number"  name="system.evolutions.liste.{{key}}.special.recolteflux.horsconflit.limite"
+        value="{{horsconflit.limite}}"
+        min="0"
+         />
+    </label>
+    <label class="selectWithLabel separation">
+        <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+        <select name="system.evolutions.liste.{{key}}.special.recolteflux.horsconflit.portee"
+             >
+            {{selectOptions (getList 'portee') selected=horsconflit.portee localize=true}}
+        </select>
+    </label>
+</div>
+
+<div class="data">
+    <h4 class="header">{{@root/item/system/special/selected/recolteflux/label}} : {{localize "KNIGHT.ITEMS.ARMURE.SPECIAL.RECOLTEFLUX.FLUXENCONFLIT.Label"}}</h4>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SPECIAL.RECOLTEFLUX.FLUXENCONFLIT.DebutConflit"}}</span>
+        <input type="number"  name="system.evolutions.liste.{{key}}.special.recolteflux.conflit.base"
+        value="{{conflit.base}}"
+        min="0"
+         />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SPECIAL.RECOLTEFLUX.FLUXENCONFLIT.ParTour"}}</span>
+        <input type="number"  name="system.evolutions.liste.{{key}}.special.recolteflux.conflit.tour"
+        value="{{conflit.tour}}"
+        min="0"
+         />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SPECIAL.RECOLTEFLUX.FLUXENCONFLIT.ParHostile"}}</span>
+        <input type="number"  name="system.evolutions.liste.{{key}}.special.recolteflux.conflit.hostile"
+        value="{{conflit.hostile}}"
+        min="0"
+         />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SPECIAL.RECOLTEFLUX.FLUXENCONFLIT.ParSalopard"}}</span>
+        <input type="number"  name="system.evolutions.liste.{{key}}.special.recolteflux.conflit.salopard"
+        value="{{conflit.salopard}}"
+        min="0"
+         />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SPECIAL.RECOLTEFLUX.FLUXENCONFLIT.ParPatron"}}</span>
+        <input type="number"  name="system.evolutions.liste.{{key}}.special.recolteflux.conflit.patron"
+        value="{{conflit.patron}}"
+        min="0"
+         />
+    </label>
+    <label class="selectWithLabel separation">
+        <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+        <select name="system.evolutions.liste.{{key}}.special.recolteflux.conflit.portee">
+            {{selectOptions (getList 'portee') selected=conflit.portee localize=true}}
+        </select>
+    </label>
+</div>

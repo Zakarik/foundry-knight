@@ -1,0 +1,527 @@
+<div class="dataCapacity companions">
+    {{~> knight.armure.capacites.common.header}}
+
+    <fieldset class="mainData" {{ifThen softlock 'disabled' ''}}>
+        <div class="data">
+            <h4>{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.ENERGIE.Base"}}</span>
+                <input type="number" name="{{path}}.energie.base"
+                value="{{energie.base}}"
+                min="0" />
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.ENERGIE.Prolonger"}}</span>
+                <input type="number" name="{{path}}.energie.prolonger"
+                value="{{energie.prolonger}}"
+                min="0" />
+            </label>
+            <label class="selectWithLabel">
+                <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                <select name="{{path}}.activation" {{#if softlock}}disabled{{/if}}>
+                    {{selectOptions (getList 'activation6sec') selected=activation localize=true}}
+                </select>
+            </label>
+            <div class="textareaWithLabel">
+                <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                <textarea data-capacite="companions" data-type="duree" data-min="50" style="height:{{textarea.duree}}px;" name="{{path}}.duree" {{#if softlock}}disabled{{/if}}>{{duree}}</textarea>
+            </div>
+        </div>
+
+        <div class="data">
+            <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.LION.Label"}}</h4>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.LION.Pointgloiredepart"}}</span>
+                <input type="number" name="{{path}}.lion.PG"
+                value="{{lion.PG}}"
+                min="0" />
+            </label>
+        </div>
+
+        <div class="data lion c2">
+            <h4 class="header">
+                {{~> knight.jsToggle}}
+                {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.LION.Label"}}
+            </h4>
+            <div class="aspects">
+                 {{#each lion.aspects as | key aspect|}}
+                    <div class="col">
+                        <h5>{{getAspect aspect}}</h5>
+                        <label class="inputWithLabel">
+                            <span class="label">{{localize "KNIGHT.ASPECTS.Aspect"}}</span>
+                            <input type="number" name="{{../path}}.lion.aspects.{{aspect}}.value"
+                            value="{{key.value}}"
+                            min="0" />
+                        </label>
+                        <label class="selectWithLabel">
+                            <span class="label">{{localize "KNIGHT.ASPECTS.Exceptionnel-short"}}</span>
+                            <select name="{{../path}}.lion.aspects.{{aspect}}.ae">
+                                {{selectOptions (getAECompanions) selected=key.ae localize=true}}
+                            </select>
+                        </label>
+                    </div>
+                {{/each}}
+            </div>
+            <div class="derives">
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Defense"}}</span>
+                    <input type="number" name="{{path}}.lion.defense.base"
+                    value="{{lion.defense.base}}"
+                    min="0" />
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Reaction"}}</span>
+                    <input type="number" name="{{path}}.lion.reaction.base"
+                    value="{{lion.reaction.base}}"
+                    min="0" />
+                </label>
+                <div class="diceWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Initiative"}}</span>
+                    <div>
+                        <input type="number" name="{{path}}.lion.initiative.value"
+                        value="{{lion.initiative.value}}"
+                        min="0" />
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6+</span>
+                        <input type="number" name="{{path}}.lion.initiative.fixe"
+                        value="{{lion.initiative.fixe}}"
+                        min="0" />
+                    </div>
+                </div>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Armure"}}</span>
+                    <input type="number" name="{{path}}.lion.armure.base"
+                    value="{{lion.armure.base}}"
+                    min="0" />
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.ChampDeForce"}}</span>
+                    <input type="number" name="{{path}}.lion.champDeForce.base"
+                    value="{{lion.champDeForce.base}}"
+                    min="0" />
+                </label>
+            </div>
+            <div class="armes">
+                <h5>{{localize "KNIGHT.COMBAT.ARMES.CONTACT.Label"}}</h5>
+                <div class="header">
+                    <span>{{localize "KNIGHT.Nom"}}</span>
+                    <span>{{localize "KNIGHT.AUTRE.Degats"}}</span>
+                    <span>{{localize "KNIGHT.AUTRE.Violence"}}</span>
+                    <span>{{localize "KNIGHT.PORTEE.Label"}}</span>
+                </div>
+                {{#each lion.armes.contact as | key arme|}}
+                    <div class="wpn {{#unless @first}} separation {{/unless}}">
+                        <input type="text" name="{{../path}}.lion.armes.contact.{{arme}}.label" value="{{key.label}}"/>
+                        <div class="degats">
+                            <input type="number" name="{{../path}}.lion.armes.contact.{{arme}}.degats.dice" value="{{key.degats.dice}}"/>
+                            <span>{{localize "KNIGHT.JETS.Des-short"}}6+</span>
+                            <input type="number" name="{{../path}}.lion.armes.contact.{{arme}}.degats.fixe" value="{{key.degats.fixe}}"/>
+                        </div>
+                        <div class="violence">
+                            <input type="number" name="{{../path}}.lion.armes.contact.{{arme}}.violence.dice" value="{{key.violence.dice}}"/>
+                            <span>{{localize "KNIGHT.JETS.Des-short"}}6+</span>
+                            <input type="number" name="{{../path}}.lion.armes.contact.{{arme}}.violence.fixe" value="{{key.violence.fixe}}"/>
+                        </div>
+                        <div class="portee">
+                            <select name="{{../path}}.lion.armes.contact.{{arme}}.portee">
+                                {{selectOptions (getList 'portee') selected=key.portee localize=true}}
+                            </select>
+                        </div>
+                    </div>
+                    {{~> knight.armure.capacites.common.effects
+                        liste=key.effets.liste
+                        type='base'
+                        path=(concat ../path ".lion.armes.contact." arme ".effets")}}
+                {{/each}}
+            </div>
+            <div class="lionSlots">
+                <h5>
+                    {{localize "KNIGHT.ITEMS.ARMURE.SLOTS.Label"}}
+                </h5>
+
+                <label>
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SLOTS.Tete"}}</span>
+                    <input type="number" name="{{path}}.lion.slots.tete.value" value="{{ifThen lion.slots.tete.value lion.slots.tete.value 8}}"
+                    min="0"/>
+                </label>
+
+                <label>
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SLOTS.BrasGauche"}}</span>
+                    <input type="number" name="{{path}}.lion.slots.brasGauche.value" value="{{ifThen lion.slots.brasGauche.value lion.slots.brasGauche.value 8}}"
+                    min="0"/>
+                </label>
+
+                <label>
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SLOTS.BrasDroit"}}</span>
+                    <input type="number" name="{{path}}.lion.slots.brasDroit.value" value="{{ifThen lion.slots.brasDroit.value lion.slots.brasDroit.value 8}}"
+                    min="0"/>
+                </label>
+
+                <label>
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SLOTS.Torse"}}</span>
+                    <input type="number" name="{{path}}.lion.slots.torse.value" value="{{ifThen lion.slots.torse.value lion.slots.torse.value 10}}"
+                    min="0"/>
+                </label>
+
+                <label>
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SLOTS.JambeGauche"}}</span>
+                    <input type="number" name="{{path}}.lion.slots.jambeGauche.value" value="{{ifThen lion.slots.jambeGauche.value lion.slots.jambeGauche.value 8}}"
+                    min="0"/>
+                </label>
+
+                <label>
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SLOTS.JambeDroite"}}</span>
+                    <input type="number" name="{{path}}.lion.slots.jambeDroite.value" value="{{ifThen lion.slots.jambeDroite.value lion.slots.jambeDroite.value 8}}"
+                    min="0"/>
+                </label>
+            </div>
+        </div>
+
+        <div class="data wolf c2">
+            <h4 class="header">
+                {{~> knight.jsToggle}}
+                {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.WOLF.Label"}}
+            </h4>
+            <div class="aspects">
+                 {{#each wolf.aspects as | key aspect|}}
+                    <div class="col">
+                        <h5>{{getAspect aspect}}</h5>
+                        <label class="inputWithLabel">
+                            <span class="label">{{localize "KNIGHT.ASPECTS.Aspect"}}</span>
+                            <input type="number" name="{{path}}.wolf.aspects.{{aspect}}.value"
+                            value="{{key.value}}"
+                            min="0" />
+                        </label>
+                        <label class="selectWithLabel">
+                            <span class="label">{{localize "KNIGHT.ASPECTS.Exceptionnel-short"}}</span>
+                            <select name="{{path}}.wolf.aspects.{{aspect}}.ae">
+                                {{selectOptions (getAECompanions) selected=key.ae localize=true}}
+                            </select>
+                        </label>
+                    </div>
+                {{/each}}
+            </div>
+            <div class="derives">
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Defense"}}</span>
+                    <input type="number" name="{{path}}.wolf.defense.base"
+                    value="{{wolf.defense.base}}"
+                    min="0" />
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Reaction"}}</span>
+                    <input type="number" name="{{path}}.wolf.reaction.base"
+                    value="{{wolf.reaction.base}}"
+                    min="0" />
+                </label>
+                <div class="diceWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Initiative"}}</span>
+                    <div>
+                        <input type="number" name="{{path}}.wolf.initiative.value"
+                        value="{{wolf.initiative.value}}"
+                        min="0" />
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6+</span>
+                        <input type="number" name="{{path}}.wolf.initiative.fixe"
+                        value="{{wolf.initiative.fixe}}"
+                        min="0" />
+                    </div>
+                </div>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Armure"}}</span>
+                    <input type="number" name="{{path}}.wolf.armure.base"
+                    value="{{wolf.armure.base}}"
+                    min="0" />
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.ChampDeForce"}}</span>
+                    <input type="number" name="{{path}}.wolf.champDeForce.base"
+                    value="{{wolf.champDeForce.base}}"
+                    min="0" />
+                </label>
+            </div>
+            <div class="armes">
+                <h5>{{localize "KNIGHT.COMBAT.ARMES.CONTACT.Label"}}</h5>
+                <div class="header">
+                    <span>{{localize "KNIGHT.Nom"}}</span>
+                    <span>{{localize "KNIGHT.AUTRE.Degats"}}</span>
+                    <span>{{localize "KNIGHT.AUTRE.Violence"}}</span>
+                    <span>{{localize "KNIGHT.PORTEE.Label"}}</span>
+                </div>
+                {{#each wolf.armes.contact as | key arme|}}
+                    <div class="wpn {{#unless @first}} separation {{/unless}}">
+                        <input type="text" name="{{../path}}.wolf.armes.contact.{{arme}}.label" value="{{key.label}}"/>
+                        <div class="degats">
+                            <input type="number" name="{{../path}}.wolf.armes.contact.{{arme}}.degats.dice" value="{{key.degats.dice}}"/>
+                            <span class="label">{{localize "KNIGHT.JETS.Des-short"}}6+</span>
+                            <input type="number" name="{{../path}}.wolf.armes.contact.{{arme}}.degats.fixe" value="{{key.degats.fixe}}"/>
+                        </div>
+                        <div class="violence">
+                            <input type="number" name="{{../path}}.wolf.armes.contact.{{arme}}.violence.dice" value="{{key.violence.dice}}"/>
+                            <span class="label">{{localize "KNIGHT.JETS.Des-short"}}6+</span>
+                            <input type="number" name="{{../path}}.wolf.armes.contact.{{arme}}.violence.fixe" value="{{key.violence.fixe}}"/>
+                        </div>
+                        <div class="portee">
+                            <select name="{{../path}}.wolf.armes.contact.{{arme}}.portee">
+                                {{selectOptions (getList 'portee') selected=key.portee localize=true}}
+                            </select>
+                        </div>
+                    </div>
+                    {{~> knight.armure.capacites.common.effects
+                        liste=key.effets.liste
+                        type='base'
+                        path=(concat ../path ".wolf.armes.contact." arme ".effets")}}
+                {{/each}}
+            </div>
+            <div class="configurations">
+                <h5>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.WOLF.CONFIGURATIONS.Label"}}</h5>
+                <div class="data noBorderLeft">
+                    <h6>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.WOLF.CONFIGURATIONS.LABOR.Label"}}</h6>
+                    <textarea data-capacite="companions" data-type="labor" data-min="50" style="height:{{textarea.labor}}px;"
+                    name="{{path}}.wolf.armes.configurations.labor.description">{{wolf.configurations.labor.description}}</textarea>
+                    <label class="inputWithLabel noBorderTop">
+                        <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+                        <input type="number" name="{{path}}.wolf.configurations.labor.energie"
+                        value="{{wolf.configurations.labor.energie}}"
+                        min="0" />
+                    </label>
+                    <div class="diceSpanWithLabel">
+                        <span class="label">{{localize "KNIGHT.BONUS.Jet"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.Companion"}}</span>
+                        <div class="noBorderTop">
+                        <input type="number" name="{{path}}.wolf.configurations.labor.bonus.roll"
+                        value="{{wolf.configurations.labor.bonus.roll}}"
+                        min="0" />
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data noBorderRight">
+                    <h6>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.WOLF.CONFIGURATIONS.MEDIC.Label"}}</h6>
+                    <textarea data-capacite="companions" data-type="medic" data-min="50" style="height:{{textarea.medic}}px;"
+                    name="{{path}}.wolf.armes.configurations.medic.description">{{wolf.configurations.medic.description}}</textarea>
+                    <label class="inputWithLabel noBorderTop">
+                        <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+                        <input type="number" name="{{path}}.wolf.configurations.medic.energie"
+                        value="{{wolf.configurations.medic.energie}}"
+                        min="0" />
+                    </label>
+                    <div class="diceSpanWithLabel">
+                        <span class="label">{{localize "KNIGHT.BONUS.Jet"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.Companion"}}</span>
+                        <div class="noBorderTop">
+                        <input type="number" name="{{path}}.wolf.configurations.medic.bonus.roll"
+                        value="{{wolf.configurations.medic.bonus.roll}}"
+                        min="0" />
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}</span>
+                        </div>
+                    </div>
+                    <div class="diceSpanWithLabel">
+                        <span class="label">{{localize "KNIGHT.BONUS.Soins"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.Companion"}}</span>
+                        <div class="noBorderTop">
+                        <input type="number" name="{{path}}.wolf.configurations.medic.bonus.soins"
+                        value="{{wolf.configurations.medic.bonus.soins}}"
+                        min="0" />
+                        <span class="dice">{{localize "KNIGHT.AUTRE.PointSante-short"}}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data noBorderLeft">
+                    <h6>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.WOLF.CONFIGURATIONS.TECH.Label"}}</h6>
+                    <textarea data-capacite="companions" data-type="tech" data-min="50" style="height:{{textarea.tech}}px;"
+                    name="{{path}}.wolf.armes.configurations.tech.description">{{wolf.configurations.tech.description}}</textarea>
+                    <label class="inputWithLabel noBorderTop">
+                        <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+                        <input type="number" name="{{path}}.wolf.configurations.tech.energie"
+                        value="{{wolf.configurations.tech.energie}}"
+                        min="0" />
+                    </label>
+                    <div class="diceSpanWithLabel">
+                        <span class="label">{{localize "KNIGHT.BONUS.Jet"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.Companion"}}</span>
+                        <div class="noBorderTop">
+                        <input type="number" name="{{path}}.wolf.configurations.tech.bonus.roll"
+                        value="{{wolf.configurations.tech.bonus.roll}}"
+                        min="0" />
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}</span>
+                        </div>
+                    </div>
+                    <div class="diceSpanWithLabel">
+                        <span class="label">{{localize "KNIGHT.BONUS.Reparation"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.Companion"}}</span>
+                        <div class="noBorderTop">
+                        <input type="number" name="{{path}}.wolf.configurations.tech.bonus.reparation"
+                        value="{{wolf.configurations.tech.bonus.reparation}}"
+                        min="0" />
+                        <span class="dice">{{localize "KNIGHT.AUTRE.PointArmure-short"}}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data noBorderRight">
+                    <h6>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.WOLF.CONFIGURATIONS.RECON.Label"}}</h6>
+                    <textarea data-capacite="companions" data-type="recon" data-min="50" style="height:{{textarea.recon}}px;"
+                    name="{{path}}.wolf.armes.configurations.recon.description">{{wolf.configurations.recon.description}}</textarea>
+                    <label class="inputWithLabel noBorderTop">
+                        <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+                        <input type="number" name="{{path}}.wolf.configurations.recon.energie"
+                        value="{{wolf.configurations.recon.energie}}"
+                        min="0" />
+                    </label>
+                    <div class="diceSpanWithLabel">
+                        <span class="label">{{localize "KNIGHT.BONUS.Jet"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.Companion"}}</span>
+                        <div class="noBorderTop">
+                        <input type="number" name="{{path}}.wolf.configurations.recon.bonus.roll"
+                        value="{{wolf.configurations.recon.bonus.roll}}"
+                        min="0" />
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data noBorderLeft">
+                    <h6>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.WOLF.CONFIGURATIONS.FIGHTER.Label"}}</h6>
+                    <textarea data-capacite="companions" data-type="fighter" data-min="50" style="height:{{textarea.fighter}}px;"
+                    name="{{path}}.wolf.armes.configurations.fighter.description">{{wolf.configurations.fighter.description}}</textarea>
+                    <label class="inputWithLabel noBorderTop">
+                        <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+                        <input type="number" name="{{path}}.wolf.configurations.fighter.energie"
+                        value="{{wolf.configurations.fighter.energie}}"
+                        min="0" />
+                    </label>
+                    <div class="diceSpanWithLabel">
+                        <span class="label">{{localize "KNIGHT.BONUS.Jet"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.Companion"}}</span>
+                        <div class="noBorderTop">
+                        <input type="number" name="{{path}}.wolf.configurations.fighter.bonus.roll"
+                        value="{{wolf.configurations.fighter.bonus.roll}}"
+                        min="0" />
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}</span>
+                        </div>
+                    </div>
+                    <div class="diceSpanWithLabel">
+                        <span class="label">{{localize "KNIGHT.AUTRE.Degats"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.Companion"}}</span>
+                        <div class="noBorderTop">
+                        <input type="number" name="{{path}}.wolf.configurations.fighter.degats"
+                        value="{{wolf.configurations.fighter.degats}}"
+                        min="0" />
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6</span>
+                        </div>
+                    </div>
+                    <div class="diceSpanWithLabel">
+                        <span class="label">{{localize "KNIGHT.AUTRE.Violence"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.Companion"}}</span>
+                        <div class="noBorderTop">
+                            <input type="number" name="{{path}}.wolf.configurations.fighter.violence"
+                            value="{{wolf.configurations.fighter.violence}}"
+                            min="0" />
+                            <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6</span>
+                        </div>
+                    </div>
+                    <h6 class="noBottom borderTop">{{localize "KNIGHT.EFFETS.Label"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.Companion"}}</h6>
+                    {{~> knight.armure.capacites.common.effects
+                        liste=wolf.configurations.fighter.bonus.effets.liste
+                        type='base'
+                        path="wolf.configurations.fighter.bonus.effets.liste"}}
+                </div>
+            </div>
+        </div>
+
+        <div class="data crow c2">
+            <h4 class="header">
+                {{~> knight.jsToggle}}
+                {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.CROW.Label"}}
+            </h4>
+            <div class="aspects">
+                 {{#each crow.aspects as | key aspect|}}
+                    <div class="col">
+                        <h5>{{getAspect aspect}}</h5>
+                        <label class="inputWithLabel">
+                            <span class="label">{{localize "KNIGHT.ASPECTS.Aspect"}}</span>
+                            <input type="number" name="{{path}}.crow.aspects.{{aspect}}.value"
+                            value="{{key.value}}"
+                            min="0" />
+                        </label>
+                    </div>
+                {{/each}}
+            </div>
+            <div class="derives">
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Defense"}}</span>
+                    <input type="number" name="{{path}}.crow.defense.base"
+                    value="{{crow.defense.base}}"
+                    min="0" />
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Reaction"}}</span>
+                    <input type="number" name="{{path}}.crow.reaction.base"
+                    value="{{crow.reaction.base}}"
+                    min="0" />
+                </label>
+                <div class="diceWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Initiative"}}</span>
+                    <div>
+                        <input type="number" name="{{path}}.crow.initiative.value"
+                        value="{{crow.initiative.value}}"
+                        min="0" />
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6+</span>
+                        <input type="number" name="{{path}}.crow.initiative.fixe"
+                        value="{{crow.initiative.fixe}}"
+                        min="0" />
+                    </div>
+                </div>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Cohesion"}}</span>
+                    <input type="number" name="{{path}}.crow.cohesion.base"
+                    value="{{crow.cohesion.base}}"
+                    min="0" />
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.ChampDeForce"}}</span>
+                    <input type="number" name="{{path}}.crow.champDeForce.base"
+                    value="{{crow.champDeForce.base}}"
+                    min="0" />
+                </label>
+            </div>
+            <div class="debordement">
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.AUTRE.Debordement"}}</span>
+                    <input type="number" name="{{path}}.crow.debordement.base"
+                    value="{{crow.debordement.base}}"
+                    min="0" />
+                </label>
+                <textarea data-capacite="companions" data-type="crow" data-min="52" style="height:{{textarea.crow}}px;"
+                name="{{path}}.crow.capacites">{{crow.capacites}}</textarea>
+            </div>
+        </div>
+
+        <div class="img">
+            <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.LION.Img"}}</span>
+            <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.WOLF.Img"}}</span>
+            <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.CROW.Img"}}</span>
+
+            <img
+            src="{{ifThen lion.img lion.img 'systems/knight/assets/lion.jpg'}}"
+            data-edit="{{path}}.lion.img"
+            data-tooltip="{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.LION.Label"}}" />
+            <img
+            src="{{ifThen wolf.img wolf.img 'systems/knight/assets/wolf.jpg'}}"
+            data-edit="{{path}}.wolf.img"
+            data-tooltip="{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.WOLF.Label"}}" />
+            <img
+            src="{{ifThen crow.img crow.img 'systems/knight/assets/crow.jpg'}}"
+            data-edit="{{path}}.crow.img"
+            data-tooltip="{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.CROW.Label"}}" />
+        </div>
+
+        <div class="img">
+            <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.LION.Token"}}</span>
+            <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.WOLF.Token"}}</span>
+            <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.CROW.Token"}}</span>
+
+            <img src="{{ifThen lion.token lion.token 'systems/knight/assets/lion.jpg'}}"
+            data-edit="{{path}}.lion.token"
+            data-tooltip="{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.LION.Label"}}" />
+            <img src="{{ifThen wolf.token wolf.token 'systems/knight/assets/wolf.jpg'}}"
+            data-edit="{{path}}.wolf.token"
+            data-tooltip="{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.WOLF.Label"}}" />
+            <img src="{{ifThen crow.token crow.token 'systems/knight/assets/crow.jpg'}}"
+            data-edit="{{path}}.crow.token"
+            data-tooltip="{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.CROW.Label"}}" />
+        </div>
+    </fieldset>
+</div>

@@ -1,0 +1,59 @@
+<div class="data ghost">
+  <h4 class="header">
+    {{~> knight.jsToggle inverted=true}} {{@root/item/system/capacites/selected/ghost/label}}
+  </h4>
+  <h4>{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+  <label class="inputWithLabel">
+    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.GHOST.ENERGIE.Tour"}}</span>
+    <input type="number" name="{{path}}.energie.tour" value="{{energie.tour}}" min="0" />
+  </label>
+  <label class="inputWithLabel">
+    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.GHOST.ENERGIE.Minute"}}</span>
+    <input type="number" name="{{path}}.energie.minute" value="{{energie.minute}}" min="0" />
+  </label>
+  <label class="selectWithLabel">
+    <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+    <select name="{{path}}.activation">
+      {{selectOptions (getList 'activationsimple') selected=activation localize=true}}
+    </select>
+  </label>
+  <div class="textareaWithLabel">
+    <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+    <textarea
+      name="{{path}}.duree"
+      data-capacite="ghost"
+      data-type="duree"
+      data-min="50"
+      data-key="{{key}}"
+      data-evolution="true"
+      style="height:{{textarea.duree}}px;"
+    >
+{{duree}}</textarea
+    >
+  </div>
+  {{~> knight.item.btnToggle value=interruption.actif path=(concat path '.interruption.actif')
+  localize="KNIGHT.ITEMS.ARMURE.CAPACITES.GHOST.Interruption" }}
+  <label class="inputWithLabel">
+    <span class="label"
+      >{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.GHOST.BonusPasserInaperçu"}}</span
+    >
+    <input type="number" name="{{path}}.bonus.reussites" value="{{bonus.reussites}}" min="0" />
+  </label>
+  <label class="selectWithLabel forceDouble">
+    <span class="label">{{localize "KNIGHT.BONUS.Attaque"}}</span>
+    <select name="{{path}}.bonus.attaque">
+      {{selectOptions (onlyCarac) selected=bonus.attaque localize=true}}
+    </select>
+  </label>
+  <h4 class="double noBottom">{{localize "KNIGHT.BONUS.Degats"}}</h4>
+  <label class="selectWithLabel">
+    <span class="label">{{localize "KNIGHT.ITEMS.Caracteristique"}}</span>
+    <select name="{{path}}.bonus.degats.caracteristique">
+      {{selectOptions (onlyCarac) selected=bonus.degats.caracteristique localize=true}}
+    </select>
+  </label>
+  {{~> knight.item.btnToggle value=bonus.degats.od path=(concat path '.bonus.degats.od')
+  localize="KNIGHT.INCLUS.Od" }} {{~> knight.item.btnToggle value=bonus.degats.dice path=(concat
+  path '.bonus.degats.dice') localize="KNIGHT.INCLUS.Dice" }} {{~> knight.item.btnToggle
+  value=bonus.degats.fixe path=(concat path '.bonus.degats.fixe') localize="KNIGHT.INCLUS.Fixe" }}
+</div>

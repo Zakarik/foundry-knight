@@ -1,0 +1,55 @@
+<div class="data">
+  <h4 class="header">
+    {{~> knight.jsToggle inverted=true}} {{@root/item/system/capacites/selected/totem/label}}
+  </h4>
+  <h4>{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+  <div class="diceSpanWithLabel">
+    <span class="label"
+      >{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.TOTEM.ENERGIE.Matérialiser"}}</span
+    >
+    <div>
+      <input type="number" name="{{path}}.energie.base" value="{{energie.base}}" min="0" />
+      <span class="dice"> / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.TOTEM.Totem"}}</span>
+    </div>
+  </div>
+  <div class="diceSpanWithLabel">
+    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.TOTEM.ENERGIE.Prolonger"}}</span>
+    <div>
+      <input
+        type="number"
+        name="{{path}}.energie.prolonger"
+        value="{{energie.prolonger}}"
+        min="0"
+      />
+      <span class="dice"> / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.TOTEM.Totem"}}</span>
+    </div>
+  </div>
+  <label class="inputWithLabel forceSimple">
+    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.TOTEM.Nombre"}}</span>
+    <input type="number" name="{{path}}.nombre" value="{{nombre}}" min="0" />
+  </label>
+  <label class="inputWithLabel">
+    <span class="label">{{localize "KNIGHT.AUTRE.GainImpregnation"}}</span>
+    <input type="number" name="{{path}}.impregnation" value="{{impregnation}}" min="0" />
+  </label>
+  <label class="selectWithLabel separation">
+    <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+    <select name="{{path}}.activation">
+      {{selectOptions (getList 'activationsimple') selected=activation localize=true}}
+    </select>
+  </label>
+  <div class="textareaWithLabel">
+    <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+    <textarea
+      data-capacite="totem"
+      data-type="duree"
+      data-min="50"
+      data-evolution="true"
+      data-key="{{key}}"
+      style="height:{{textarea.duree}}px;"
+      name="{{path}}.duree"
+    >
+{{duree}}</textarea
+    >
+  </div>
+</div>

@@ -14,6 +14,7 @@ export class ArmureSheet extends EffectsMixin(BaseItemSheet) {
     actions: {
       addCapacity: this.#onAddCapacity,
       deleteCapacity: this.#onDeleteCapacity,
+      changePaliers: this.#onChangePaliers,
     },
   };
 
@@ -32,26 +33,107 @@ export class ArmureSheet extends EffectsMixin(BaseItemSheet) {
       template: "systems/knight/templates/items/parts/armure/tab/capacites.hbs",
       classes: ["tab", "capacites"],
     },
-    /*body: {
-      template: "systems/knight/templates/items/parts/art/body.hbs",
-    },*/
+    special: {
+      template: "systems/knight/templates/items/parts/armure/tab/special.hbs",
+      classes: ["tab", "special"],
+    },
+    evolutions: {
+      template: "systems/knight/templates/items/parts/armure/tab/evolutions.hbs",
+      classes: ["tab", "evolutions"],
+    },
   };
 
   static TABS = {
     primary: {
-      tabs: [{ id: "capacites", label: "KNIGHT.CAPACITES.Label" }],
+      tabs: [
+        { id: "capacites", label: "KNIGHT.CAPACITES.Label" },
+        { id: "special", label: "KNIGHT.SPECIAL.Label" },
+        { id: "evolutions", label: "KNIGHT.ITEMS.ARMURE.EVOLUTIONS.Label" },
+      ],
       initial: "capacites",
     },
   };
 
+  get allFlatCapacity() {
+    const selected = this.item.system.capacites.selected ?? {};
+    const isValid = (v) => v && typeof v === "object" && !foundry.utils.isEmpty(v);
+
+    return Object.entries(selected)
+      .filter(([, capacity]) => isValid(capacity))
+      .flatMap(([name, capacity]) => {
+        if (name === "personnalise") {
+          // Chaque entrée du TypedObject rejoint la liste principale
+          return Object.entries(capacity)
+            .filter(([, entry]) => isValid(entry))
+            .map(([key, entry]) => ({ ...entry, id: key, personnalise: true }));
+        }
+        return [{ ...capacity, id: name, personnalise: false }];
+      })
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  }
+
   get effectsPath() {
-    return [
+    const list = [
       "capacites.selected.cea.rayon.effets",
       "capacites.selected.cea.vague.effets",
       "capacites.selected.cea.salve.effets",
       "capacites.selected.borealis.offensif.effets",
       "capacites.selected.changeling.desactivationexplosive.effets",
+      "capacites.selected.illumination.lantern.effets",
+      "capacites.selected.morph.polymorphie.griffe.effets",
+      "capacites.selected.morph.polymorphie.lame.effets",
+      "capacites.selected.morph.polymorphie.canon.effets",
+      "capacites.selected.oriflamme.effets",
+      "capacites.selected.longbow.effets.base",
+      "capacites.selected.longbow.effets.liste1",
+      "capacites.selected.longbow.effets.liste2",
+      "capacites.selected.longbow.effets.liste3",
+      "capacites.selected.companions.wolf.configurations.fighter.bonus.effets",
+      "capacites.selected.companions.lion.armes.contact.coups.effets",
     ];
+
+    const pathEvolutions = "evolutions.liste";
+    const listeEvolutions = foundry.utils.getProperty(this.item, `system.${pathEvolutions}`);
+
+    for (const e in listeEvolutions) {
+      const listeCapacity = foundry.utils.getProperty(
+        this.item,
+        `system.${pathEvolutions}.${e}.capacites`,
+      );
+      const capacityWithEffects = ["borealis", "changeling", "oriflamme", "cea", "illumination"];
+
+      for (const c of capacityWithEffects) {
+        const pathCapacity = `${pathEvolutions}.${e}.capacites.${c}`;
+
+        switch (c) {
+          case "borealis":
+            if (listeCapacity?.[c]) list.push(`${pathCapacity}.offensif.effets`);
+            break;
+
+          case "changeling":
+            if (listeCapacity?.[c]) list.push(`${pathCapacity}.desactivationexplosive.effets`);
+            break;
+
+          case "illumination":
+            if (listeCapacity?.[c]) list.push(`${pathCapacity}.lantern.effets`);
+            break;
+
+          case "cea":
+            if (listeCapacity?.[c]) {
+              list.push(`${pathCapacity}.salve.effets`);
+              list.push(`${pathCapacity}.vague.effets`);
+              list.push(`${pathCapacity}.rayon.effets`);
+            }
+            break;
+
+          default:
+            if (listeCapacity?.[c]) list.push(`${pathCapacity}.effets`);
+            break;
+        }
+      }
+    }
+
+    return list;
   }
 
   async _preparePartContext(partId, context, options) {
@@ -73,11 +155,59 @@ export class ArmureSheet extends EffectsMixin(BaseItemSheet) {
         for (const c in capacity) {
           if (!capacity[c]) continue;
 
-          context.enrichedCapacites[c] =
-            await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-              capacity[c].description,
-              { async: true },
-            );
+          if (c === "personnalise") {
+            for (const d in capacity[c]) {
+              if (!context.enrichedCapacites[c]) context.enrichedCapacites[c] = {};
+
+              context.enrichedCapacites[c][d] =
+                await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                  capacity[c][d].description,
+                  { async: true },
+                );
+            }
+          } else
+            context.enrichedCapacites[c] =
+              await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                capacity[c].description,
+                { async: true },
+              );
+
+          if (c === "falcon") {
+            context.enrichedCapacites.falconInformations =
+              await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                capacity[c].informations,
+                { async: true },
+              );
+          }
+        }
+        break;
+
+      case "evolutions":
+        context.enrichedEvolutions = {};
+        const evolutions = context.document.system.evolutions.liste;
+
+        for (const e in evolutions) {
+          for (const c in evolutions?.[e]) {
+            if (!context?.enrichedEvolutions?.description)
+              context.enrichedEvolutions.description = {};
+
+            context.enrichedEvolutions.description[e] =
+              await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                evolutions[e].description,
+                { async: true },
+              );
+
+            if (evolutions?.[e]?.[c]) {
+              if (!context?.enrichedEvolutions?.falconInformations)
+                context.enrichedEvolutions.falconInformations = {};
+
+              context.enrichedEvolutions.falconInformations[e] =
+                await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                  evolutions[e][c].informations,
+                  { async: true },
+                );
+            }
+          }
         }
         break;
     }
@@ -87,31 +217,130 @@ export class ArmureSheet extends EffectsMixin(BaseItemSheet) {
 
   static async #onAddCapacity(event, target) {
     const capacity = target.dataset.capacity;
+    const isPerso = capacity === "personnalise";
 
-    const list = `system.capacites.allCapacity.${capacity}`;
-    const fullPath = `system.capacites.selected.${capacity}`;
-    const dataCapacity = foundry.utils.getProperty(this.item, list);
-    const allSelectedCapacity = foundry.utils.getProperty(this.item, "system.capacites.selected");
-
+    const dataCapacity = foundry.utils.getProperty(
+      this.item,
+      `system.capacites.allCapacity.${capacity}`,
+    );
     if (!dataCapacity) return;
 
-    const maxOrder = Object.values(allSelectedCapacity).reduce(
-      (max, data) => Math.max(max, Number(data?.order) || 0),
-      0,
-    );
+    const fullPath = isPerso
+      ? `system.capacites.selected.personnalise.${foundry.utils.randomID()}`
+      : `system.capacites.selected.${capacity}`;
 
-    const update = { [fullPath]: this.prepareDataCapacity(capacity, dataCapacity, maxOrder) };
+    const selected = this.item.system.capacites.selected ?? {};
+    const isValid = (v) => v && typeof v === "object" && !foundry.utils.isEmpty(v);
 
+    // Liste aplatie : capacités standard + entrées de personnalise
+    const allOrders = Object.entries(selected)
+      .filter(([, data]) => isValid(data))
+      .flatMap(([name, data]) =>
+        name === "personnalise"
+          ? Object.values(data)
+              .filter(isValid)
+              .map((e) => Number(e.order) || 0)
+          : [Number(data.order) || 0],
+      );
+
+    const maxOrder = allOrders.length ? Math.max(...allOrders) : 0;
+    const preparedData = this.prepareDataCapacity(capacity, dataCapacity, maxOrder);
+
+    const update = {
+      [fullPath]: preparedData,
+    };
+
+    const capacities = isPerso ? selected : { ...selected, [capacity]: preparedData };
+    const selectedCapacities = isPerso
+      ? this.item.system.capacites.listSelected
+      : [...new Set([...this.item.system.capacites.listSelected, capacity])];
+
+    /* Ancien flux à deux updates :
     await this.item.update(update);
+    await this.item.update(this.prepareDataEvolutions());
+    */
+    await this.item.update({
+      ...update,
+      ...this.prepareDataEvolutions({ capacities, selectedCapacities }),
+    });
   }
 
   static async #onDeleteCapacity(event, target) {
-    const capacity = target.dataset.path;
-    const update = { [capacity]: null };
+    const path = target.dataset.path;
+    if (!path) return;
+
+    const idx = path.lastIndexOf(".");
+    const parent = path.slice(0, idx); // ex. system.capacites.selected.personnalise
+    const key = path.slice(idx + 1); // ex. abc
+
+    const isCustomCapacity = path.includes(".personnalise.");
+    const update = isCustomCapacity ? { [`${parent}.-=${key}`]: null } : { [path]: null };
+    const selectedCapacities = isCustomCapacity
+      ? this.item.system.capacites.listSelected
+      : this.item.system.capacites.listSelected.filter((capacity) => capacity !== key);
+
+    /* Ancien flux à deux updates :
+    await this.item.update(update);
+    await this.item.update(this.prepareDataEvolutions());
+    */
+    await this.item.update({
+      ...update,
+      ...this.prepareDataEvolutions({ selectedCapacities }),
+    });
+  }
+
+  static async #onChangePaliers(event, target) {
+    const targetLength = Math.max(0, Number(target.dataset.value) || 0);
+    const path = "system.evolutions.liste";
+    const evolutions = foundry.utils.getProperty(this.item, path) ?? {};
+    const update = {};
+    const field = this.item.system.schema.getField("evolutions.liste");
+    const blank = field.element.getInitialValue();
+    const capacities = this.item.system.capacites.selected;
+    const selectedCapacities = this.item.system.capacites.listSelected ?? [];
+    const evolutionCapacities = this.prepareEvolutionCapacities(capacities, selectedCapacities);
+
+    // Retirer uniquement les paliers qui dépassent le nombre demandé.
+    for (const key of Object.keys(evolutions)) {
+      if (Number(key) >= targetLength) update[`${path}.-=${key}`] = null;
+    }
+
+    // Préserver intégralement les paliers existants. On ne complète que les nouveaux,
+    // et on ne synchronise leurs capacités qu'en ajoutant/retirant les différences.
+    const selected = new Set(selectedCapacities);
+    let previousValue = 0;
+    for (let n = 0; n < targetLength; n++) {
+      if (evolutions[n]) {
+        previousValue = evolutions[n].value ?? previousValue;
+        const existingCapacities = evolutions[n].capacites ?? {};
+
+        for (const capacity of Object.keys(existingCapacities)) {
+          if (!selected.has(capacity)) {
+            update[`${path}.${n}.capacites.${capacity}`] = null;
+          }
+        }
+
+        for (const [capacity, data] of Object.entries(evolutionCapacities)) {
+          const existing = existingCapacities[capacity];
+          if (existing == null) {
+            update[`${path}.${n}.capacites.${capacity}`] = foundry.utils.deepClone(data);
+          } else if (existing.order !== data.order) {
+            update[`${path}.${n}.capacites.${capacity}.order`] = data.order;
+          }
+        }
+        continue;
+      }
+
+      const tier = foundry.utils.deepClone(blank);
+      tier.capacites = foundry.utils.deepClone(evolutionCapacities);
+      tier.value = previousValue + 1;
+      previousValue = tier.value;
+      update[`${path}.${n}`] = tier;
+    }
 
     console.error(update);
 
-    await this.item.update(update);
+    if (Object.keys(update).length) await this.item.update(update);
   }
 
   prepareDataCapacity(capacity, dataCapacity, maxOrder) {
@@ -120,7 +349,9 @@ export class ArmureSheet extends EffectsMixin(BaseItemSheet) {
 
     dataCapacity.label = game.i18n.localize(CFG.capacites[capacity]);
     dataCapacity.description = game.i18n.localize(CFGCapacity.description);
-    dataCapacity.duree = game.i18n.localize(CFGCapacity.duree);
+    if (CFGCapacity?.portee && typeof CFGCapacity?.portee !== "object")
+      dataCapacity.portee = game.i18n.localize(CFGCapacity.portee);
+    if (CFGCapacity?.duree) dataCapacity.duree = game.i18n.localize(CFGCapacity.duree);
     dataCapacity.order = maxOrder + 1;
     let list;
 
@@ -146,9 +377,131 @@ export class ArmureSheet extends EffectsMixin(BaseItemSheet) {
           else dataCapacity[l].portee = game.i18n.localize("KNIGHT.PORTEE.Moyenne");
         }
         break;
+
+      case "discord":
+        dataCapacity.tour.duree = game.i18n.localize(CFGCapacity.tour.duree);
+        dataCapacity.scene.duree = game.i18n.localize(CFGCapacity.scene.duree);
+        break;
+
+      case "falcon":
+        dataCapacity.informations = game.i18n.localize(CFGCapacity.informations);
+        break;
+
+      case "illumination":
+        list = ["beacon", "blaze", "candle", "lantern", "lighthouse", "projector", "torch"];
+
+        for (const l of list) {
+          dataCapacity[l].description = game.i18n.localize(CFGCapacity[l].description);
+        }
+        break;
+
+      case "morph":
+        list = ["vol", "phase", "etirement", "polymorphie"];
+
+        for (const l of list) {
+          dataCapacity[l].description = game.i18n.localize(CFGCapacity[l].description);
+
+          if (l === "phase") dataCapacity[l].duree = game.i18n.localize(CFGCapacity[l].duree);
+          else if (l === "etirement")
+            dataCapacity[l].portee = game.i18n.localize(CFGCapacity[l].portee);
+        }
+        break;
+
+      case "mechanic":
+        dataCapacity.reparation.distance.duree = game.i18n.localize(CFGCapacity.duree);
+        dataCapacity.reparation.contact.duree = game.i18n.localize(CFGCapacity.duree);
+        break;
+
+      case "shrine":
+        dataCapacity.portee = `${game.i18n.localize(CFGCapacity.portee.personnelle)} / ${game.i18n.localize(CFGCapacity.portee.moyenne)}`;
+        break;
+
+      case "warlord":
+        list = ["action", "force", "energie", "esquive", "guerre"];
+
+        for (const l of list) {
+          if (CFGCapacity.impulsions[l]?.bonus)
+            dataCapacity.impulsions[l].bonus.description = game.i18n.localize(
+              CFGCapacity.impulsions[l].bonus,
+            );
+          dataCapacity.impulsions[l].duree = game.i18n.localize(CFGCapacity.impulsions[l].duree);
+        }
+        break;
+
+      case "sarcophage":
+        list = dataCapacity.bonus.liste;
+
+        for (const l in list) {
+          dataCapacity.bonus.liste[l].offert = game.i18n.localize(CFGCapacity[l]);
+        }
+        break;
+
+      case "rage":
+        list = ["blaze", "fureur", "rage", "nourri"];
+
+        for (const l of list) {
+          dataCapacity[l].description = game.i18n.localize(CFGCapacity[l].description);
+        }
+        break;
+
+      case "companions":
+        list = ["labor", "medic", "tech", "recon", "fighter"];
+
+        dataCapacity.lion.armes.contact.coups.label = game.i18n.localize(CFGCapacity.coups);
+
+        for (const l of list) {
+          dataCapacity.wolf.configurations[l].description = game.i18n.localize(
+            CFGCapacity[l].description,
+          );
+        }
+        break;
     }
 
     return dataCapacity;
+  }
+
+  prepareEvolutionCapacities(capacities, selectedCapacities) {
+    return Object.fromEntries(
+      selectedCapacities
+        .filter((capacity) => capacities?.[capacity]?.evolutions)
+        .map((capacity) => {
+          const evolution = foundry.utils.deepClone(capacities[capacity].evolutions);
+          evolution.order = capacities[capacity].order;
+          return [capacity, evolution];
+        }),
+    );
+  }
+
+  prepareDataEvolutions({
+    selectedCapacities = this.item.system.capacites.listSelected,
+    capacities = this.item.system.capacites.selected,
+  } = {}) {
+    const pathEvolutions = "system.evolutions.liste";
+    const listeEvolutions = foundry.utils.getProperty(this.item, pathEvolutions) ?? {};
+    const selected = new Set(selectedCapacities ?? []);
+    const evolutionCapacities = this.prepareEvolutionCapacities(capacities, [...selected]);
+    const update = {};
+
+    for (const [n, evolution] of Object.entries(listeEvolutions)) {
+      const existingCapacities = evolution?.capacites ?? {};
+
+      for (const [capacity, data] of Object.entries(existingCapacities)) {
+        if (!selected.has(capacity) && data != null) {
+          update[`${pathEvolutions}.${n}.capacites.${capacity}`] = null;
+        }
+      }
+
+      for (const [capacity, data] of Object.entries(evolutionCapacities)) {
+        const existing = existingCapacities[capacity];
+        if (existing == null) {
+          update[`${pathEvolutions}.${n}.capacites.${capacity}`] = foundry.utils.deepClone(data);
+        } else if (existing.order !== data.order) {
+          update[`${pathEvolutions}.${n}.capacites.${capacity}.order`] = data.order;
+        }
+      }
+    }
+
+    return update;
   }
   /*async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);

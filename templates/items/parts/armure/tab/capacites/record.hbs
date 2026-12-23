@@ -1,0 +1,26 @@
+
+<div class="dataCapacity record">
+    {{~> knight.armure.capacites.common.header}}
+
+    <fieldset class="mainData" {{ifThen softlock 'disabled' ''}}>
+        <div class="data">
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+                <input type="number" name="{{path}}.energie"
+                value="{{energie}}"
+                min="0"/>
+            </label>
+            <label class="selectWithLabel">
+                <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                <select name="{{path}}.activation" >
+                    {{selectOptions (getList 'activationsimple') selected=activation localize=true}}
+                </select>
+            </label>
+            <div class="textareaWithLabel">
+                <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                <textarea name="{{path}}.duree"
+                data-capacite="record" data-type="duree" data-min="50" style="height:{{textarea.duree}}px;">{{duree}}</textarea>
+            </div>
+        </div>
+    </fieldset>
+</div>

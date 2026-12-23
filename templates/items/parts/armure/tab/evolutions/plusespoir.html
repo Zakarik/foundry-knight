@@ -1,0 +1,25 @@
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{@root/item/system/special/selected/plusespoir/label}}
+    </h4>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SPECIAL.PLUSESPOIR.ESPOIR.Label"}}</span>
+        <input type="number"  name="system.evolutions.liste.{{key}}.special.plusespoir.espoir.base"
+            value="{{espoir.base}}"
+            min="0"
+            />
+    </label>
+    <button type="action" class="{{#if espoir.recuperation.value}}selected{{/if}}"
+    data-special="true" data-key="{{key}}" data-evolution="true"
+    data-type="plusespoir" data-subtype="espoir" data-anothersubtype="recuperation" data-name="value" data-value="{{espoir.recuperation.value}}"
+    >
+        {{espoir.recuperation.label}}
+    </button>
+    <button type="action" class="{{#if espoir.perte.value}}selected{{/if}}"
+    data-special="true" data-key="{{key}}" data-evolution="true"
+    data-type="plusespoir" data-subtype="espoir" data-anothersubtype="perte" data-name="value" data-value="{{espoir.perte.value}}"
+    >
+        {{espoir.perte.label}}
+    </button>
+</div>

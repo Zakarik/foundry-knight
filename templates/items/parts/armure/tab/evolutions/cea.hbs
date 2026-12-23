@@ -1,0 +1,162 @@
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{@root/item/system/capacites/selected/cea/label}}
+    </h4>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+        <input type="number"  name="{{path}}.energie"
+        value="{{energie}}"
+        min="0"
+         />
+    </label>
+    <label class="selectWithLabel">
+        <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+        <select name="{{path}}.activation" >
+            {{selectOptions (getList 'activationcapacites') selected=activation localize=true}}
+        </select>
+    </label>
+    <div class="textareaWithLabel">
+        <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+        <textarea name="{{path}}.duree"
+        data-capacite="cea" data-type="duree" data-min="50" data-evolution="true" data-key="{{key}}" style="height:{{textarea.duree}}px;"
+        >{{duree}}</textarea>
+    </div>
+    <label class="inputWithLabel separation">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.CEA.Espoir"}}</span>
+        <input type="number"  name="{{path}}.espoir"
+        value="{{espoir}}"
+        min="0"
+         />
+    </label>
+</div>
+
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.CEA.Label"}} : {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.CEA.SALVE.Label"}}
+    </h4>
+    <textarea name="{{path}}.salve.description"
+    data-capacite="cea" data-type="descriptionSalve" data-min="70" data-evolution="true" data-key="{{key}}" style="height:{{textarea.descriptionSalve}}px;"
+    >{{salve.description}}</textarea>
+    <div>
+        <div class="diceSpanWithLabel">
+            <span class="label">{{localize "KNIGHT.AUTRE.Degats"}}</span>
+            <div>
+                <input type="number"  name="{{path}}.salve.degats.dice"
+                value="{{salve.degats.dice}}"
+                min="0"
+                 />
+                <span class="dice">D6</span>
+            </div>
+        </div>
+
+        <div class="diceSpanWithLabel">
+            <span class="label">{{localize "KNIGHT.AUTRE.Violence"}}</span>
+            <div>
+                <input type="number"  name="{{path}}.salve.violence.dice"
+                value="{{salve.violence.dice}}"
+                min="0"
+                 />
+                <span class="dice">D6</span>
+            </div>
+        </div>
+    </div>
+    <div class="textareaWithLabel simpleSeparation">
+        <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+        <textarea name="{{path}}.salve.portee"
+        data-capacite="cea" data-type="porteeSalve" data-min="50" data-evolution="true" data-key="{{key}}" style="height:{{textarea.porteeSalve}}px;"
+        >{{salve.portee}}</textarea>
+    </div>
+    {{~> knight.armure.capacites.common.effects
+        liste=salve.effets.liste
+        type='cea_salve'
+        path=(concat "evolutions.liste." key ".capacites.cea.salve.effets")}}
+</div>
+
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.CEA.Label"}} : {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.CEA.VAGUE.Label"}}
+    </h4>
+    <textarea name="{{path}}.vague.description"
+    data-capacite="cea" data-type="descriptionVague" data-min="70" data-evolution="true" data-key="{{key}}" style="height:{{textarea.descriptionVague}}px;"
+    >{{vague.description}}</textarea>
+    <div>
+        <div class="diceSpanWithLabel">
+            <span class="label">{{localize "KNIGHT.AUTRE.Degats"}}</span>
+            <div>
+                <input type="number"  name="{{path}}.vague.degats.dice"
+                value="{{vague.degats.dice}}"
+                min="0"
+                 />
+                <span class="dice">D6</span>
+            </div>
+        </div>
+
+        <div class="diceSpanWithLabel">
+            <span class="label">{{localize "KNIGHT.AUTRE.Violence"}}</span>
+            <div>
+                <input type="number"  name="{{path}}.vague.violence.dice"
+                value="{{vague.violence.dice}}"
+                min="0"
+                 />
+                <span class="dice">D6</span>
+            </div>
+        </div>
+    </div>
+    <div class="textareaWithLabel simpleSeparation">
+        <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+        <textarea name="{{path}}.vague.portee"
+        data-capacite="cea" data-type="porteeVague" data-min="50" data-evolution="true" data-key="{{key}}" style="height:{{textarea.porteeVague}}px;"
+        >{{vague.portee}}</textarea>
+    </div>
+    {{~> knight.armure.capacites.common.effects
+        liste=vague.effets.liste
+        type='cea_vague'
+        path=(concat "evolutions.liste." key ".capacites.cea.vague.effets")}}
+</div>
+
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.CEA.Label"}} : {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.CEA.RAYON.Label"}}
+    </h4>
+    <textarea name="{{path}}.rayon.description"
+    data-capacite="cea" data-type="descriptionRayon" data-min="150" data-evolution="true" data-key="{{key}}" style="height:{{textarea.descriptionRayon}}px;"
+    >{{rayon.description}}</textarea>
+    <div>
+        <div class="diceSpanWithLabel">
+            <span class="label">{{localize "KNIGHT.AUTRE.Degats"}}</span>
+            <div>
+                <input type="number"  name="{{path}}.rayon.degats.dice"
+                value="{{rayon.degats.dice}}"
+                min="0"
+                 />
+                <span class="dice">D6</span>
+            </div>
+        </div>
+
+        <div class="diceSpanWithLabel">
+            <span class="label">{{localize "KNIGHT.AUTRE.Violence"}}</span>
+            <div>
+                <input type="number"  name="{{path}}.rayon.violence.dice"
+                value="{{rayon.violence.dice}}"
+                min="0"
+                 />
+                <span class="dice">D6</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="textareaWithLabel simpleSeparation">
+        <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+        <textarea name="{{path}}.rayon.portee"
+        data-capacite="cea" data-type="porteeRayon" data-min="50" data-evolution="true" data-key="{{key}}" style="height:{{textarea.porteeRayon}}px;"
+        >{{rayon.portee}}</textarea>
+    </div>
+    {{~> knight.armure.capacites.common.effects
+        liste=rayon.effets.liste
+        type='cea_rayon'
+        path=(concat "evolutions.liste." key ".capacites.cea.rayon.effets")}}
+</div>

@@ -1,0 +1,80 @@
+<div class="{{tabs.evolutions.cssClass}}" data-group="primary" data-tab="evolutions">
+  <div class="paliers">
+    <label class="inputWithLabel">
+      <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.EVOLUTIONS.NbrePaliers"}}</span>
+      <input
+        type="number"
+        name="system.evolutions.paliers"
+        min="0"
+        value="{{systemData.evolutions.paliers}}"
+      />
+    </label>
+      <button data-action="changePaliers" data-value="{{systemData.evolutions.paliers}}">{{localize
+          "KNIGHT.AUTRE.Valider"
+        }}</button>
+  </div>
+
+  <div class="dataEvolution">
+  {{#each systemData.evolutions.liste}}
+    <fieldset class="mainData">
+
+        <h2 class="header">
+          {{~> knight.jsToggle inverted=true}}
+          {{localize "KNIGHT.ITEMS.ARMURE.EVOLUTIONS.Label"}}
+
+          <label>
+              <input type="number" name="system.evolutions.liste.{{@index}}.value" value="{{value}}"
+              min="{{previousValue @root.systemData.evolutions.liste @index}}"
+              max="{{nextValue @root.systemData.evolutions.liste @index}}"
+               />
+              <span>{{localize "KNIGHT.AUTRE.PointGloire-short"}}</span>
+          </label>
+        </h2>
+
+
+    {{~> knight.prose
+    field=@root.systemFields.evolutions.fields.liste.element.fields.description
+    enriched=(lookup @root.enrichedEvolutions.description @index) name=(concat 'evolutions.liste.' @index '.description') value=description uuid=@root.item.uuid }}
+
+      <div class="data baseData">
+          <label class="inputWithLabel">
+              <span class="label">{{localize "KNIGHT.BONUS.Armure"}}</span>
+              <input type="number" name="system.evolutions.liste.{{@index}}.data.armure"
+              value="{{data.armure}}"
+              min="0"/>
+          </label>
+          <label class="inputWithLabel">
+              <span class="label">{{localize "KNIGHT.BONUS.ChampDeForce"}}</span>
+              <input type="number" name="system.evolutions.liste.{{@index}}.data.champDeForce"
+              value="{{data.champDeForce}}"
+              min="0"/>
+          </label>
+          <label class="inputWithLabel">
+              <span class="label">{{localize "KNIGHT.BONUS.Energie"}}</span>
+              <input type="number" name="system.evolutions.liste.{{@index}}.data.energie"
+              value="{{data.energie}}"
+              min="0"/>
+          </label>
+          {{#if @root/systemData/espoir/bonus}}
+          <label class="inputWithLabel">
+              <span class="label">{{localize "KNIGHT.BONUS.Espoir"}}</span>
+              <input type="number" name="system.evolutions.liste.{{@index}}.data.espoir"
+              value="{{data.espoir}}"
+              min="0"/>
+          </label>
+          {{/if}}
+        </div>
+        <div></div>
+
+        {{#each (splitColumns (prepareArmorEvolutions capacites @key))}}
+          <div class="col">
+            {{#each this}}
+              {{~> (concat "knight.armure.evolutions." id) path=(concat "system.evolutions.liste." index ".capacites." id)}}
+            {{/each}}
+          </div>
+        {{/each}}
+      </fieldset>
+  {{/each}}
+
+  </div>
+</div>

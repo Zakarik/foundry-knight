@@ -478,6 +478,9 @@
     "CAPACITES": {
       "Label": "Capacités"
     },
+    "SPECIAL": {
+      "Label": "Spécial"
+    },
     "COMBAT": {
       "Label": "Combat",
       "STYLES": {
@@ -1734,14 +1737,14 @@
             "Description": "Disposant d’un analyseur dernière génération, la Warmaster est capable de détecter les faiblesses et les forces des ennemis. En activant cette capacité, le chevalier perçoit des données sur chaque cicatrice, chaque mouvement, chaque attitude d’un ennemi, qu’il soit humain, monstre des ténèbres ou machine. Par un jeu de reconstitution des faisceaux d’information, la méta-armure analyse les forces et faiblesses de la cible visée et dévoile au chevalier celles qui semblent les plus probables. Utiliser le mode Falcon coûte une action de déplacement.",
             "INFORMATIONS": {
               "Label": "Informations obtenables",
-              "Details": "Découvrir tous les aspects d’un PNJ (hostile, salopard, patron ou colosse).\r\nDécouvrir les scores de réaction et de défense d’un PNJ (hostile, salopard, patron ou colosse).\r\nDécouvrir tous les aspects exceptionnels d’un PNJ (hostile, salopard, patron ou colosse).\r\nDécouvrir le ou les points faibles d’un PNJ (salopard, patron ou colosse).\r\nDécouvrir les armes (et leurs statistiques) d’un PNJ (hostile, salopard, patron ou colosse).\r\nDécouvrir les scores de bouclier, d’armure et de santé d’un PNJ (hostile, salopard, patron ou colosse).\r\nDécouvrir toutes les capacités d’un PNJ (hostile, salopard, patron ou colosse).\r\nDécouvrir tous les aspects et valeurs dérivées d’une bande."
+              "Details": "<p>Découvrir tous les aspects d’un PNJ (hostile, salopard, patron ou colosse).</p><p>Découvrir les scores de réaction et de défense d’un PNJ (hostile, salopard, patron ou colosse).</p><p>Découvrir tous les aspects exceptionnels d’un PNJ (hostile, salopard, patron ou colosse).</p><p>Découvrir le ou les points faibles d’un PNJ (salopard, patron ou colosse).</p><p>Découvrir les armes (et leurs statistiques) d’un PNJ (hostile, salopard, patron ou colosse).</p><p>Découvrir les scores de bouclier, d’armure et de santé d’un PNJ (hostile, salopard, patron ou colosse).</p><p>Découvrir toutes les capacités d’un PNJ (hostile, salopard, patron ou colosse).</p><p>Découvrir tous les aspects et valeurs dérivées d’une bande.</p>"
             }
           },
           "GOLIATH": {
             "Label": "Mode Goliath",
             "Description": "La méta-armure, en générant de la matière grâce aux nanomachines qui composent son enveloppe, peut augmenter sa masse musculaire et ainsi augmenter en taille à mesure qu’elle gagne en puissance. En activant ce mode, la méta-armure peut ainsi atteindre 6 mètres de haut pour un gain en force et en endurance considérable… Au détriment des réflexes et de la rapidité.",
             "ArmesRack": "Les armes rackent à",
-            "ArmesNoRack": "Les armes ne rackent jamais.",
+            "IsArmesRack": "Les armes rackent",
             "TailleBonus": "Taille Bonus",
             "Metre": "Mètre",
             "MetreBonus": "Mètre(s) bonus",
@@ -1918,9 +1921,7 @@
             },
             "COMBOS": {
               "Bonus": "Ajoute des caractéristiques au combo",
-              "NoBonus": "N'ajoute pas de caractéristiques au combo",
-              "Interdits": "A des caractéristiques interdites",
-              "NoInterdits": "M'a pas de caractéristiques interdites"
+              "Interdits": "A des caractéristiques interdites"
             },
             "NOURRI": {
               "Label": "Nourri par la rage (passif)",

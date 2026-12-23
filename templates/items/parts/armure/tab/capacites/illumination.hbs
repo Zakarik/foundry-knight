@@ -1,0 +1,199 @@
+
+<div class="dataCapacity illumination">
+    {{~> knight.armure.capacites.common.header}}
+
+    <fieldset class="mainData" {{ifThen softlock 'disabled' ''}}>
+        <div class="col">
+            <div class="data">
+                <label class="selectWithLabel">
+                    <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                    <select name="{{path}}.activation">
+                        {{selectOptions (getList 'activationsimple') selected=activation localize=true}}
+                    </select>
+                </label>
+                <div class="textareaWithLabel">
+                    <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                    <textarea data-capacite="illumination" data-type="duree" data-min="50" style="height:{{textarea.duree}}px;" name="{{path}}.duree">{{duree}}</textarea>
+                </div>
+                <label class="inputWithLabel forceDouble">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.CapacitesPossedes"}}</span>
+                    <input type="number" name="{{path}}.nbreCapacitesSelected" value="{{nbreCapacitesSelected}}" min="0" max="{{nbreCapacitesTotale}}"/>
+                </label>
+            </div>
+
+            <div class="data">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.CANDLE.Label"}}</h4>
+                <textarea data-capacite="illumination" data-type="candle" data-min="50" style="height:{{textarea.candle}}px;" name="{{path}}.candle.description">{{candle.description}}</textarea>
+                <label class="selectWithLabel forceDouble">
+                    <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+                    <select name="{{path}}.candle.portee">
+                        {{selectOptions (getList 'portee') selected=candle.portee localize=true}}
+                    </select>
+                </label>
+                <div class="diceWithLabel forceSimple">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Espoir"}}</span>
+                    <div>
+                        <input type="number" name="{{path}}.candle.espoir.dice" value="{{candle.espoir.dice}}"/>
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}</span>
+                        <input type="number" name="{{path}}.candle.espoir.face" value="{{candle.espoir.face}}"/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.TORCH.Label"}}</h4>
+                <textarea data-capacite="illumination" data-type="torch" data-min="50" style="height:{{textarea.torch}}px;" name="{{path}}.torch.description">{{torch.description}}</textarea>
+                <label class="inputWithLabel forceDouble">
+                    <span class="label">{{localize "KNIGHT.BONUS.Egide"}}</span>
+                    <input type="number" name="{{path}}.torch.bonus" value="{{torch.bonus}}"/>
+                </label>
+                <label class="selectWithLabel">
+                    <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+                    <select name="{{path}}.torch.portee">
+                        {{selectOptions (getList 'portee') selected=torch.portee localize=true}}
+                    </select>
+                </label>
+                <h4 class="double noBottom">{{localize "KNIGHT.AUTRE.CoutEspoir"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.Utiliser"}}</span>
+                    <input type="number" name="{{path}}.torch.espoir.base" value="{{torch.espoir.base}}"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.Prolonger"}}</span>
+                    <input type="number" name="{{path}}.torch.espoir.prolonger" value="{{torch.espoir.prolonger}}"/>
+                </label>
+            </div>
+
+            <div class="data">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.LIGHTHOUSE.Label"}}</h4>
+                <textarea data-capacite="illumination" data-type="lighthouse" data-min="50" style="height:{{textarea.lighthouse}}px;" name="{{path}}.lighthouse.description">{{lighthouse.description}}</textarea>
+                <label class="selectWithLabel forceDouble">
+                    <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+                    <select name="{{path}}.lighthouse.portee">
+                        {{selectOptions (getList 'portee') selected=lighthouse.portee localize=true}}
+                    </select>
+                </label>
+                <h4 class="double noBottom">{{localize "KNIGHT.AUTRE.CoutEspoir"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.Utiliser"}}</span>
+                    <input type="number" name="{{path}}.lighthouse.espoir.base" value="{{lighthouse.espoir.base}}"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.Prolonger"}}</span>
+                    <input type="number" name="{{path}}.lighthouse.espoir.prolonger" value="{{lighthouse.espoir.prolonger}}"/>
+                </label>
+            </div>
+
+            <div class="data">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.LANTERN.Label"}}</h4>
+                <textarea data-capacite="illumination" data-type="lantern" data-min="50" style="height:{{textarea.lantern}}px;" name="{{path}}.lantern.description">{{lantern.description}}</textarea>
+                <div class="diceSpanWithLabel">
+                    <span class="label">{{localize "KNIGHT.AUTRE.Degats"}}</span>
+                    <div>
+                        <input type="number" name="{{path}}.lantern.degats" value="{{lantern.degats}}"/>
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6</span>
+                    </div>
+                </div>
+                <label class="selectWithLabel  forceSimple">
+                    <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+                    <select name="{{path}}.lantern.portee">
+                        {{selectOptions (getList 'portee') selected=lantern.portee localize=true}}
+                    </select>
+                </label>
+                <h4 class="double noBottom">{{localize "KNIGHT.AUTRE.CoutEspoir"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.Utiliser"}}</span>
+                    <input type="number" name="{{path}}.lantern.espoir.base" value="{{lantern.espoir.base}}"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.Prolonger"}}</span>
+                    <input type="number" name="{{path}}.lantern.espoir.prolonger" value="{{lantern.espoir.prolonger}}"/>
+                </label>
+                {{~> knight.armure.capacites.common.effects
+                liste=lantern.effets.liste
+                type='illumination'
+                path="capacites.selected.illumination.lantern.effets"}}
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="data">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.BLAZE.Label"}}</h4>
+                <textarea data-capacite="illumination" data-type="blaze" data-min="50" style="height:{{textarea.blaze}}px;" name="{{path}}.blaze.description">{{blaze.description}}</textarea>
+                <div class="diceSpanWithLabel forceDouble">
+                    <span class="label">{{localize "KNIGHT.AUTRE.Degats"}}</span>
+                    <div>
+                        <input type="number" name="{{path}}.blaze.degats" value="{{blaze.degats}}"/>
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6</span>
+                    </div>
+                </div>
+                <div class="diceSpanWithLabel">
+                    <span class="label">{{localize "KNIGHT.AUTRE.Violence"}}</span>
+                    <div>
+                        <input type="number" name="{{path}}.blaze.violence" value="{{blaze.violence}}"/>
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6</span>
+                    </div>
+                </div>
+                <label class="selectWithLabel forceSimple">
+                    <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+                    <select name="{{path}}.blaze.portee">
+                        {{selectOptions (getList 'portee') selected=blaze.portee localize=true}}
+                    </select>
+                </label>
+                <h4 class="double noBottom">{{localize "KNIGHT.AUTRE.CoutEspoir"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.Utiliser"}}</span>
+                    <input type="number" name="{{path}}.blaze.espoir.base" value="{{blaze.espoir.base}}"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.Prolonger"}}</span>
+                    <input type="number" name="{{path}}.blaze.espoir.prolonger" value="{{blaze.espoir.prolonger}}"/>
+                </label>
+            </div>
+
+            <div class="data">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.BEACON.Label"}}</h4>
+                <textarea data-capacite="illumination" data-type="beacon" data-min="50" style="height:{{textarea.beacon}}px;" name="{{path}}.beacon.description">{{beacon.description}}</textarea>
+                <label class="inputWithLabel double">
+                    <span class="label">{{localize "KNIGHT.BONUS.Reussites"}}</span>
+                    <input type="number" name="{{path}}.beacon.bonus" value="{{beacon.bonus}}"/>
+                </label>
+                <label class="selectWithLabel">
+                    <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+                    <select name="{{path}}.beacon.portee">
+                        {{selectOptions (getList 'portee') selected=beacon.portee localize=true}}
+                    </select>
+                </label>
+                <h4 class="double noBottom">{{localize "KNIGHT.AUTRE.CoutEspoir"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.Utiliser"}}</span>
+                    <input type="number" name="{{path}}.beacon.espoir.base" value="{{beacon.espoir.base}}"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.Prolonger"}}</span>
+                    <input type="number" name="{{path}}.beacon.espoir.prolonger" value="{{beacon.espoir.prolonger}}"/>
+                </label>
+            </div>
+
+            <div class="data">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.PROJECTOR.Label"}}</h4>
+                <textarea data-capacite="illumination" data-type="projector" data-min="50" style="height:{{textarea.projector}}px;" name="{{path}}.projector.description">{{projector.description}}</textarea>
+                <label class="selectWithLabel forceDouble">
+                    <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+                    <select name="{{path}}.projector.portee">
+                        {{selectOptions (getList 'portee') selected=projector.portee localize=true}}
+                    </select>
+                </label>
+                <h4 class="double noBottom">{{localize "KNIGHT.AUTRE.CoutEspoir"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.Utiliser"}}</span>
+                    <input type="number" name="{{path}}.projector.espoir.base" value="{{projector.espoir.base}}"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.Prolonger"}}</span>
+                    <input type="number" name="{{path}}.projector.espoir.prolonger" value="{{projector.espoir.prolonger}}"/>
+                </label>
+            </div>
+        </div>
+    </fieldset>
+</div>

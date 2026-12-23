@@ -1,0 +1,11 @@
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{@root/item/system/special/selected/lenteetlourde/label}}
+    </h4>
+    <button type="action" class="{{#if delete.value}}selected{{/if}}"
+    data-type="lenteetlourde" data-subtype="delete" data-special="true" data-delete="true" data-key="{{key}}" data-name="value" data-value="{{delete.value}}"
+    >
+        {{delete.label}}
+    </button>
+</div>

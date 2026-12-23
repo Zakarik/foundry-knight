@@ -1,0 +1,175 @@
+<div class="dataCapacity warlord">
+    {{~> knight.armure.capacites.common.header}}
+
+    <fieldset class="mainData" {{ifThen softlock 'disabled' ''}}>
+            <div class="data">
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.NombresModes"}}</span>
+                    <input type="number" name="{{path}}.impulsions.selection" value="{{impulsions.selection}}" min="0"/>
+                </label>
+            </div>
+
+            <div></div>
+
+            <div class="data">
+                <h4 class="noBottom">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.ACTION.Label"}}</h4>
+                <div class="textareaWithLabel">
+                    <span class="label">{{localize "KNIGHT.BONUS.Label"}}</span>
+                    <textarea name="{{path}}.impulsions.action.bonus.description" data-capacite="warlord" data-type="bonusAction" data-min="85" style="height:{{textarea.bonusAction}}px;">{{impulsions.action.bonus.description}}</textarea>
+                </div>
+                <h4 class="double">{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.Allie"}}</span>
+                    <input type="number" name="{{path}}.impulsions.action.energie.allie" value="{{impulsions.action.energie.allie}}" min="0"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.Porteur"}}</span>
+                    <input type="number" name="{{path}}.impulsions.action.energie.porteur" value="{{impulsions.action.energie.porteur}}" min="0"/>
+                </label>
+                <label class="selectWithLabel forceDouble">
+                    <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                    <select name="{{path}}.impulsions.action.activation">
+                        {{selectOptions (getList 'activationsimple') selected=impulsions.action.activation localize=true}}
+                    </select>
+                </label>
+                <div class="textareaWithLabel">
+                    <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                    <textarea name="{{path}}.impulsions.action.duree" data-capacite="warlord" data-type="dureeAction" data-min="50" style="height:{{textarea.dureeAction}}px;">{{impulsions.action.duree}}</textarea>
+                </div>
+            </div>
+
+            <div class="data">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.FORCE.Label"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.BONUS.ChampDeForce"}}</span>
+                    <input type="number" name="{{path}}.impulsions.force.bonus.champDeForce" value="{{impulsions.force.bonus.champDeForce}}" min="0"/>
+                </label>
+                <h4 class="double noBottom">{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.Allie"}}</span>
+                    <input type="number" name="{{path}}.impulsions.force.energie.allie" value="{{impulsions.force.energie.allie}}" min="0"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.Porteur"}}</span>
+                    <input type="number" name="{{path}}.impulsions.force.energie.porteur" value="{{impulsions.force.energie.porteur}}" min="0"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.AlliesPorteur"}}</span>
+                    <input type="number" name="{{path}}.impulsions.force.energie.prolonger" value="{{impulsions.force.energie.prolonger}}" min="0"/>
+                </label>
+                <label class="selectWithLabel forceDouble">
+                    <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                    <select name="{{path}}.impulsions.force.activation">
+                        {{selectOptions (getList 'activationsimple') selected=impulsions.force.activation localize=true}}
+                    </select>
+                </label>
+                <div class="textareaWithLabel">
+                    <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                    <textarea name="{{path}}.impulsions.force.duree" data-capacite="warlord" data-type="dureeForce" data-min="50" style="height:{{textarea.dureeForce}}px;">{{impulsions.force.duree}}</textarea>
+                </div>
+            </div>
+
+            <div class="data">
+                <h4 class="noBottom">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.ENERGIE.Label"}}</h4>
+                <div class="textareaWithLabel">
+                    <span class="label">{{localize "KNIGHT.BONUS.Label"}}</span>
+                    <textarea name="{{path}}.impulsions.energie.bonus.description" data-capacite="warlord" data-type="bonusEnergie" data-min="110" style="height:{{textarea.bonusEnergie}}px;">{{impulsions.energie.bonus.description}}</textarea>
+                </div>
+                <h4  class="double">{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.AUTRE.Minimum"}}</span>
+                    <input type="number" name="{{path}}.impulsions.energie.energie.min" value="{{impulsions.energie.energie.min}}" min="0" max="{{impulsions.energie.energie.max}}"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.AUTRE.Maximum"}}</span>
+                    <input type="number" name="{{path}}.impulsions.energie.energie.max" value="{{impulsions.energie.energie.max}}" min="{{impulsions.energie.energie.min}}"/>
+                </label>
+                <label class="selectWithLabel forceDouble">
+                    <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                    <select name="{{path}}.impulsions.energie.activation">
+                        {{selectOptions (getList 'activationsimple') selected=impulsions.energie.activation localize=true}}
+                    </select>
+                </label>
+                <div class="textareaWithLabel">
+                    <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                    <textarea name="{{path}}.impulsions.energie.duree" data-capacite="warlord" data-type="dureeEnergie" data-min="50" style="height:{{textarea.dureeEnergie}}px;">{{impulsions.energie.duree}}</textarea>
+                </div>
+            </div>
+
+            <div class="data">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.ESQUIVE.Label"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.BONUS.Defense"}}</span>
+                    <input type="number" name="{{path}}.impulsions.esquive.bonus.defense" value="{{impulsions.esquive.bonus.defense}}" min="0"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.BONUS.Reaction"}}</span>
+                    <input type="number" name="{{path}}.impulsions.esquive.bonus.reaction" value="{{impulsions.esquive.bonus.reaction}}" min="0"/>
+                </label>
+                <h4 class="double noBottom">{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.Allie"}}</span>
+                    <input type="number" name="{{path}}.impulsions.esquive.energie.allie" value="{{impulsions.esquive.energie.allie}}" min="0"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.Porteur"}}</span>
+                    <input type="number" name="{{path}}.impulsions.esquive.energie.porteur" value="{{impulsions.esquive.energie.porteur}}" min="0"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.AlliesPorteur"}}</span>
+                    <input type="number" name="{{path}}.impulsions.esquive.energie.prolonger" value="{{impulsions.esquive.energie.prolonger}}" min="0"/>
+                </label>
+                <label class="selectWithLabel forceDouble">
+                    <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                    <select name="{{path}}.impulsions.esquive.activation">
+                        {{selectOptions (getList 'activationsimple') selected=impulsions.esquive.activation localize=true}}
+                    </select>
+                </label>
+                <div class="textareaWithLabel">
+                    <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                    <textarea name="{{path}}.impulsions.esquive.duree" data-capacite="warlord" data-type="dureeEsquive" data-min="50" style="height:{{textarea.dureeEsquive}}px;">{{impulsions.esquive.duree}}</textarea>
+                </div>
+            </div>
+
+            <div class="data">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.GUERRE.Label"}}</h4>
+                <div class="diceSpanWithLabel">
+                    <span class="label">{{localize "KNIGHT.BONUS.Degats"}}</span>
+                    <div>
+                        <input type="number" name="{{path}}.impulsions.guerre.bonus.degats" value="{{impulsions.guerre.bonus.degats}}" min="0"/>
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6</span>
+                    </div>
+                </div>
+                <div class="diceSpanWithLabel">
+                    <span class="label">{{localize "KNIGHT.BONUS.Violence"}}</span>
+                    <div>
+                        <input type="number" name="{{path}}.impulsions.guerre.bonus.violence" value="{{impulsions.guerre.bonus.violence}}" min="0"/>
+                        <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6</span>
+                    </div>
+                </div>
+                <h4 class="double noBottom">{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.Allie"}}</span>
+                    <input type="number" name="{{path}}.impulsions.guerre.energie.allie" value="{{impulsions.guerre.energie.allie}}" min="0"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.Porteur"}}</span>
+                    <input type="number" name="{{path}}.impulsions.guerre.energie.porteur" value="{{impulsions.guerre.energie.porteur}}" min="0"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.WARLORD.IMPULSIONS.AlliesPorteur"}}</span>
+                    <input type="number" name="{{path}}.impulsions.guerre.energie.prolonger" value="{{impulsions.guerre.energie.prolonger}}" min="0"/>
+                </label>
+                <label class="selectWithLabel forceDouble">
+                    <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                    <select name="{{path}}.impulsions.guerre.activation">
+                        {{selectOptions (getList 'activationsimple') selected=impulsions.guerre.activation localize=true}}
+                    </select>
+                </label>
+                <div class="textareaWithLabel">
+                    <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                    <textarea name="{{path}}.impulsions.guerre.duree" data-capacite="warlord" data-type="dureeGuerre" data-min="50" style="height:{{textarea.dureeGuerre}}px;">{{impulsions.guerre.duree}}</textarea>
+                </div>
+            </div>
+    </fieldset>
+</div>

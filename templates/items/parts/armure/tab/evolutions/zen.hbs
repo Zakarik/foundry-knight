@@ -1,0 +1,18 @@
+<div class="data zen">
+  <h4 class="header">
+    {{~> knight.jsToggle inverted=true}} {{@root/item/system/capacites/selected/zen/label}}
+  </h4>
+  <h4 class="header">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ZEN.Caracteristiques"}}</h4>
+  <label class="inputWithLabel">
+    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ZEN.Difficulte"}}</span>
+    <input type="number" name="{{path}}.difficulte" value="{{difficulte}}" min="0" />
+  </label>
+  {{#each aspects as | key aspect|}}
+  <div class="aspect demiWidth">
+    <h4>{{getAspect aspect}}</h4>
+    {{#each key.caracteristiques as | keyCarac caracteristique|}} {{~> knight.item.btnToggle
+    value=keyCarac.value path=(concat ../../path ".aspects." aspect ".caracteristiques."
+    caracteristique ".value") localize=(getCarac caracteristique) }} {{/each}}
+  </div>
+  {{/each}}
+</div>

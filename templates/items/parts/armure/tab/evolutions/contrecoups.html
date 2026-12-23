@@ -1,0 +1,190 @@
+
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{@root/item/system/special/selected/contrecoups/label}}
+    </h4>
+    <button type="action" class="{{#if relance.value}}selected{{/if}}"
+    data-special="true" data-key="{{key}}" data-evolution="true"
+    data-type="contrecoups" data-subtype="relance" data-name="value" data-value="{{relance.value}}"
+    >
+        {{relance.label}}
+    </button>
+
+    <div class="data">
+        <label class="selectWithLabel">
+            <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SPECIAL.CONTRECOUPS.BaseJet"}}</span>
+            <select name="system.evolutions.liste.{{key}}.special.contrecoups.jet.c1">
+                {{selectOptions (onlyCarac) selected=jet.c1 localize=true blank=''}}
+            </select>
+        </label>
+        <label class="selectWithLabel">
+            <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SPECIAL.CONTRECOUPS.BaseJet"}}</span>
+            <select name="system.evolutions.liste.{{key}}.special.contrecoups.jet.c2">
+                {{selectOptions (onlyCarac) selected=jet.c2 localize=true blank=''}}
+            </select>
+        </label>
+    </div>
+
+    <button type="action" class="{{#unless armedistance.value}}selected{{/unless}}"
+    data-special="true" data-key="{{key}}" data-evolution="true"
+    data-type="contrecoups" data-subtype="armedistance" data-name="value" data-value="{{armedistance.value}}"
+    >
+        {{armedistance.label}}
+    </button>
+
+    <button type="action" class="{{#if maxeffets.value}}selected{{/if}}"
+        data-special="true" data-key="{{key}}" data-evolution="true"
+        data-type="contrecoups" data-subtype="maxeffets" data-name="value" data-value="{{maxeffets.value}}"
+        >
+            {{maxeffets.label}}
+    </button>
+    <label class="inputWithLabel" style="{{ifThen maxeffets.value '' 'display:none;'}}">
+        <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.SPECIAL.CONTRECOUPS.MaxEffetsLabel"}}</span>
+        <input type="number"  name="system.evolutions.liste.{{key}}.special.contrecoups.maxeffets.max" value="{{maxeffets.max}}" min="1" />
+    </label>
+</div>
+
+<div class="data fullWidth">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.SPECIAL.CONTRECOUPS.Label"}}
+    </h4>
+    <div class="table7">
+        <div class="col1">
+            <span class="header"></span>
+            <span>1</span>
+            <span>2</span>
+            <span>3</span>
+            <span>4</span>
+            <span>5</span>
+            <span>6</span>
+        </div>
+        <div class="colA">
+            <span class="header">1</span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c1.l1" value="{{tableau.c1.l1}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c1.l2" value="{{tableau.c1.l2}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c1.l3" value="{{tableau.c1.l3}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c1.l4" value="{{tableau.c1.l4}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c1.l5" value="{{tableau.c1.l5}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c1.l6" value="{{tableau.c1.l6}}" />
+            </span>
+        </div>
+        <div class="colA">
+            <span class="header">2</span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c2.l1" value="{{tableau.c2.l1}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c2.l2" value="{{tableau.c2.l2}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c2.l3" value="{{tableau.c2.l3}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c2.l4" value="{{tableau.c2.l4}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c2.l5" value="{{tableau.c2.l5}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c2.l6" value="{{tableau.c2.l6}}" />
+            </span>
+        </div>
+        <div class="colA">
+            <span class="header">3</span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c3.l1" value="{{tableau.c3.l1}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c3.l2" value="{{tableau.c3.l2}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c3.l3" value="{{tableau.c3.l3}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c3.l4" value="{{tableau.c3.l4}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c3.l5" value="{{tableau.c3.l5}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c3.l6" value="{{tableau.c3.l6}}" />
+            </span>
+        </div>
+        <div class="colA">
+            <span class="header">4</span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c4.l1" value="{{tableau.c4.l1}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c4.l2" value="{{tableau.c4.l2}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c4.l3" value="{{tableau.c4.l3}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c4.l4" value="{{tableau.c4.l4}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c4.l5" value="{{tableau.c4.l5}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c4.l6" value="{{tableau.c4.l6}}" />
+            </span>
+        </div>
+        <div class="colA">
+            <span class="header">5</span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c5.l1" value="{{tableau.c5.l1}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c5.l2" value="{{tableau.c5.l2}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c5.l3" value="{{tableau.c5.l3}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c5.l4" value="{{tableau.c5.l4}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c5.l5" value="{{tableau.c5.l5}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c5.l6" value="{{tableau.c5.l6}}" />
+            </span>
+        </div>
+        <div class="colA">
+            <span class="header">6</span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c6.l1" value="{{tableau.c6.l1}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c6.l2" value="{{tableau.c6.l2}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c6.l3" value="{{tableau.c6.l3}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c6.l4" value="{{tableau.c6.l4}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c6.l5" value="{{tableau.c6.l5}}" />
+            </span>
+            <span>
+                <input type="text" name="system.evolutions.liste.{{key}}.special.contrecoups.tableau.c6.l6" value="{{tableau.c6.l6}}" />
+            </span>
+        </div>
+    </div>
+</div>

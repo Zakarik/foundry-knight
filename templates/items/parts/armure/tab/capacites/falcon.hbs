@@ -1,0 +1,43 @@
+
+<div class="dataCapacity falcon">
+
+    {{~> knight.armure.capacites.common.header}}
+
+    <fieldset class="mainData" {{ifThen softlock 'disabled' ''}}>
+        <div class="data">
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+                <input type="number" name="{{path}}.energie"
+                value="{{energie}}"
+                min="0"/>
+            </label>
+            <label class="selectWithLabel">
+                <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                <select name="{{path}}.activation" {{#if this.softlock}}disabled{{/if}}>
+                    {{selectOptions (getList 'activationsimple') selected=this.activation localize=true}}
+                </select>
+            </label>
+            <div class="textareaWithLabel">
+                <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                <textarea name="{{path}}.duree"
+                data-capacite="falcon" data-type="duree" data-min="50" style="height:{{textarea.duree}}px;">{{duree}}</textarea>
+            </div>
+        </div>
+
+        <div class="data">
+            <div class="description">
+                <h4>
+                    {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.FALCON.INFORMATIONS.Label"}}
+                </h4>
+
+                {{~> knight.prose
+                    field=@root.systemFields.capacites.fields.selected.fields.falcon.fields.informations
+                    enriched=@root.enrichedCapacites.falconInformations
+                    name="capacites.selected.falcon.informations"
+                    value=informations
+                    uuid=@root.item.uuid
+                }}
+            </div>
+        </div>
+    </fieldset>
+</div>

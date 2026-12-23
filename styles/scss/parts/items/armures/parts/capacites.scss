@@ -151,9 +151,11 @@ div.capacites {
           @include inputWithLabelSpan;
           @include selectWithLabel;
           @include textareaWithLabel;
+          @include diceWithBonus;
           @include diceSpanWithLabel;
           @include diceWithLabel;
-          @include buttons;
+          @include buttons("selected");
+          @include buttons("unselected");
           @import "../../common/effets";
 
           display: grid;
@@ -161,7 +163,9 @@ div.capacites {
           margin: 5px;
           border: 1px solid black;
 
-          h4 {
+          h4,
+          h5,
+          h6 {
             width: 100%;
             background: $lightBlack;
             margin: 0px;
@@ -169,6 +173,26 @@ div.capacites {
             line-height: 26px;
             border-bottom: 1px solid black;
             color: $white;
+
+            &.double {
+              border-top: 5px double $black;
+            }
+
+            &.noBottom {
+              border-bottom: 0px;
+            }
+
+            &.borderLeft {
+              border-left: 1px solid black;
+            }
+
+            &.borderTop {
+              border-top: 1px solid black;
+            }
+          }
+
+          h6 {
+            font-variant: small-caps;
           }
 
           > textarea {
@@ -223,6 +247,17 @@ div.capacites {
               }
             }
 
+            &.forceSimpleBottom {
+              span {
+                border-bottom: 1px solid $black;
+              }
+
+              input,
+              select {
+                border-bottom: 1px solid $lightBlack;
+              }
+            }
+
             &.forceDouble {
               span {
                 border-top: 5px double $black;
@@ -243,6 +278,15 @@ div.capacites {
               input,
               select {
                 border-top: 0px;
+              }
+            }
+
+            &.noBorderTop {
+              border-top: 0px !important;
+
+              span,
+              input {
+                border-top: 0px !important;
               }
             }
           }
@@ -304,10 +348,33 @@ div.capacites {
               }
             }
 
+            &.noBorderTop {
+              border-top: 0px;
+
+              div {
+                span,
+                input {
+                  border-top: 0px;
+                }
+              }
+            }
+
             &.textareaWithLabel {
               span.label {
                 border-top: 0px;
               }
+            }
+
+            div {
+              &.noBorderTop {
+                border-top: 0px;
+              }
+            }
+          }
+
+          span {
+            &.forceSimpleBlack {
+              border-top: 1px solid black;
             }
           }
 
@@ -345,11 +412,354 @@ div.capacites {
             }
           }
 
-          button {
+          button.selected,
+          button.unselected {
             border-radius: 0px;
             border-bottom: 0px;
             border-left: 0px;
             border-right: 0px;
+          }
+
+          button {
+            &:not(:first-of-type) {
+              border-top: 1px solid $black;
+            }
+          }
+
+          &.lion,
+          &.wolf,
+          &.crow {
+            h4,
+            h5 {
+              display: grid;
+              grid-template-columns: max-content 1fr;
+              align-items: center;
+              align-content: center;
+              grid-gap: 5px;
+
+              i {
+                cursor: pointer;
+              }
+            }
+
+            div {
+              &.col {
+                grid-gap: 0px;
+              }
+
+              &.aspects {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+
+                .inputWithLabel,
+                .selectWithLabel {
+                  border: 0px;
+
+                  span {
+                    border: 0px;
+                  }
+
+                  input,
+                  select {
+                    border: 0px;
+                  }
+                }
+
+                .selectWithLabel {
+                  border-top: 1px solid black;
+
+                  grid-template-columns: 1fr;
+
+                  span {
+                    text-align: center;
+                  }
+
+                  select {
+                    min-height: 22px;
+                  }
+                }
+
+                .col {
+                  &:not(:first-of-type) {
+                    border-left: 1px solid black;
+                  }
+                }
+              }
+
+              &.derives {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                border-top: 5px double black;
+
+                .inputWithLabel,
+                .selectWithLabel,
+                .diceWithLabel {
+                  grid-template-columns: 1fr;
+                  border: 0px;
+
+                  span {
+                    border: 0px;
+                  }
+
+                  input,
+                  select {
+                    border: 0px;
+                    min-height: 22px;
+                  }
+
+                  &:not(:first-of-type) {
+                    border-left: 1px solid black;
+                  }
+                }
+
+                .diceWithLabel {
+                  border-left: 1px solid black;
+                }
+              }
+
+              &.armes {
+                div {
+                  &.header {
+                    display: grid;
+                    grid-template-columns: 1fr repeat(2, 100px) 150px;
+                    background: $lightBlack;
+
+                    span {
+                      display: grid;
+                      text-align: center;
+                      font-variant: small-caps;
+                      min-height: 22px;
+                      align-items: center;
+                      align-content: center;
+
+                      &:not(:first-of-type) {
+                        border-left: 1px solid black;
+                      }
+                    }
+                  }
+
+                  &.wpn {
+                    display: grid;
+                    grid-template-columns: 1fr repeat(2, 100px) 150px;
+                    border-top: 0px;
+
+                    &.separation {
+                      border-top: 1px solid black;
+                    }
+
+                    div {
+                      border-left: 1px solid black;
+
+                      &.degats,
+                      &.violence {
+                        display: grid;
+                        grid-template-columns: 1fr 25px 1fr;
+                        min-height: 22px;
+                        border-top: 0px;
+
+                        input {
+                          &:first-of-type {
+                            text-align: right;
+                          }
+
+                          &:last-of-type {
+                            text-align: left;
+                          }
+                        }
+
+                        span {
+                          display: grid;
+                          align-items: center;
+                          align-content: center;
+                          line-height: 23px;
+                        }
+                      }
+
+                      &.portee {
+                        min-height: 22px;
+                        border-top: 0px;
+                      }
+                    }
+
+                    input {
+                      height: 100%;
+                      width: 100%;
+                      background: $black;
+                      text-align: center;
+                      border: 0px;
+                      border-radius: 0px;
+                      color: $white;
+                      padding: 0px;
+                    }
+
+                    select {
+                      height: 100%;
+                      width: 100%;
+                      background: $black;
+                      text-align: center;
+                      border: 0px;
+                      border-radius: 0px;
+                      color: $white;
+                      padding: 0px;
+
+                      option {
+                        background: $lightBlack;
+                      }
+                    }
+                  }
+
+                  &.blockEffets {
+                    margin-top: 0px;
+                  }
+                }
+              }
+
+              &.lionSlots {
+                display: grid;
+                grid-template-columns: repeat(6, 1fr);
+                align-items: flex-start;
+                align-content: flex-start;
+                border-top: 1px solid black;
+
+                h5 {
+                  grid-column: 1 / 7;
+                  border-bottom: 0px;
+                }
+
+                label {
+                  display: grid;
+                  flex-wrap: wrap;
+
+                  span {
+                    display: inline-block;
+                    width: 100%;
+                    font-variant: small-caps;
+                    text-align: center;
+                    background: $lightBlack;
+                    padding-top: 5px;
+                    line-height: 22px;
+                  }
+
+                  input {
+                    width: 100%;
+                    height: 22px;
+                    text-align: center;
+                    border: 0px;
+                    padding: 0px;
+                    margin: 0px;
+                    background: $black;
+                  }
+
+                  &:not(:first-of-type) {
+                    span {
+                      border-left: 1px solid $black;
+                    }
+
+                    input {
+                      border-left: 1px solid $lightBlack;
+                    }
+                  }
+                }
+              }
+
+              &.configurations {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-gap: 5px;
+                align-items: flex-start;
+                align-content: flex-start;
+
+                h5 {
+                  grid-column: 1 / 3;
+                }
+
+                div.data {
+                  margin: 0px;
+
+                  h6 {
+                    letter-spacing: 2px;
+                  }
+
+                  &.noBorderLeft {
+                    border-left: 0px;
+                  }
+
+                  &.noBorderRight {
+                    border-right: 0px;
+                  }
+
+                  div.blockEffets {
+                    margin-top: 0px;
+                    border-top: 0px;
+                  }
+
+                  &:last-of-type {
+                    border-bottom: 0px;
+                  }
+                }
+              }
+
+              &.debordement {
+                display: grid;
+                grid-template-columns: 200px 1fr;
+
+                label {
+                  grid-template-columns: 1fr;
+                  border-right: 1px solid black;
+                  span {
+                    border-top: 0px;
+                    height: 100%;
+                  }
+                  input {
+                    height: 100%;
+                    min-height: 22px;
+                  }
+                }
+                > textarea {
+                  color: $white;
+                  width: 100%;
+                  border: 0px;
+                  padding-top: 0px;
+                  padding-bottom: 0px;
+                  padding-left: 5px;
+                  padding-right: 5px;
+                  text-align: left;
+                  background: $lightBlack;
+                  font-family: "Signika";
+                  height: 26px;
+                  border-radius: 0px;
+                }
+              }
+            }
+          }
+        }
+
+        &.img {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          grid-column: 1 / 3;
+          border: 0px;
+          background: transparent;
+          width: 100%;
+          height: 100%;
+          justify-content: space-between;
+          margin-bottom: 5px;
+
+          span {
+            font-size: 18px;
+            text-align: center;
+            font-variant: small-caps;
+            width: 100%;
+          }
+
+          img {
+            border: 1px solid $white;
+            background: $lightBlack;
+            object-fit: contain;
+            width: 160px;
+            height: 100%;
+            margin-left: auto;
+            margin-right: auto;
           }
         }
 
@@ -357,6 +767,49 @@ div.capacites {
           display: grid;
           align-items: flex-start;
           grid-gap: 5px;
+        }
+
+        &.col2 {
+          grid-template-columns: 2;
+        }
+
+        &.c2 {
+          grid-column: 1 / 3;
+        }
+
+        &.borderLeft {
+          border-left: 1px solid black;
+        }
+
+        &.table2 {
+          grid-template-columns: 100px 1fr;
+        }
+
+        &.table5 {
+          grid-template-columns: 100px repeat(4, 1fr);
+        }
+
+        &.table2,
+        &.table5 {
+          display: grid;
+          align-items: center;
+          align-content: center;
+
+          span {
+            &.header {
+              display: grid;
+              height: 100%;
+              align-items: center;
+              align-content: center;
+              text-align: right;
+              padding-left: 5px;
+              padding-right: 5px;
+            }
+          }
+
+          h6 {
+            text-align: center;
+          }
         }
       }
 
@@ -373,2546 +826,75 @@ div.capacites {
           margin-top: 0px;
         }
       }
-    }
-  }
 
-  div.shrine,
-  div.falcon,
-  div.goliath,
-  div.ghost,
-  div.longbow,
-  div.mechanic,
-  div.nanoc,
-  div.oriflamme,
-  div.type,
-  div.warlord,
-  div.watchtower,
-  div.zen,
-  div.sarcophage,
-  div.puppet,
-  div.discord,
-  div.windtalker,
-  div.morph,
-  div.companions,
-  div.illumination,
-  div.rage,
-  div.totem,
-  div.forward,
-  div.record,
-  div.rewind {
-    border-top: 1px solid black;
-    border-bottom: 1px solid black;
+      &.falcon div.data div.inner prose-mirror {
+        min-height: 400px;
+      }
 
-    div.mainData {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      align-content: flex-start;
-      flex-wrap: wrap;
-
-      width: 100%;
-      margin-top: 5px;
-      padding: 5px;
-
-      div.data {
-        width: calc(50% - 5px);
-        border: 1px solid black;
-
+      &.zen div.aspect {
         h4 {
-          width: 100%;
-          background: $lightBlack;
-          margin: 0px;
-          padding-left: 5px;
-          line-height: 26px;
-          border-bottom: 1px solid black;
+          border-top: 1px solid $black;
         }
 
-        label {
-          display: flex;
-          width: 100%;
-          line-height: 26px;
-          justify-content: space-between;
-          flex: none;
-
-          span {
-            background: $lightBlack;
-            padding-left: 5px;
-          }
-
-          input,
-          select {
-            color: $white;
-            border: 0px;
-            padding: 0px;
-            background: $black;
-            border-radius: 0px;
-          }
-
-          input {
-            text-align: center;
-          }
-
-          select {
-            text-align: left;
-            font-size: 12px;
-            letter-spacing: 0.5px;
-            border-radius: 0px;
-
-            option {
-              background: $lightBlack;
-            }
-          }
-
-          textarea {
-            color: $white;
-            border: 0px;
-            padding-top: 0px;
-            padding-bottom: 0px;
-            padding-left: 5px;
-            padding-right: 5px;
-            text-align: left;
-            background: $black;
-            font-family: "Signika";
-            height: 26px;
-            border-radius: 0px;
-          }
-
-          &.longspan {
-            span {
-              width: calc(100% - 50px);
-            }
-
-            input,
-            select {
-              width: 50px;
-            }
-          }
-
-          &.shortspan {
-            span {
-              width: 90px;
-            }
-
-            input,
-            select,
-            textarea {
-              width: calc(100% - 90px);
-            }
-
-            textarea {
-              max-width: calc(100% - 90px);
-              min-width: calc(100% - 90px);
-            }
-          }
-
-          &.separation {
-            span {
-              border-top: 5px double $black !important;
-            }
-
-            input,
-            select {
-              border-top: 5px double $lightBlack !important;
-              height: 31px;
-            }
-          }
-
-          &.hidden {
-            display: none;
-          }
-
-          &:not(:first-of-type) {
-            span {
-              border-top: 1px solid $black;
-            }
-
-            input,
-            select {
-              border-top: 1px solid $lightBlack;
-            }
-          }
-        }
-
-        button {
-          border-left: 0px;
-          border-top: 1px solid black;
-          border-right: 0px;
-          border-bottom: 1px solid black;
-          font-variant: small-caps;
-          border-radius: 0px;
-          color: $white;
-          margin: 0px;
-
-          &.notDisabled {
-            cursor: pointer;
-          }
-
-          &.selected {
-            background: $lightBlack;
-          }
-        }
-      }
-    }
-  }
-
-  div.vision {
-    border-top: 1px solid black;
-    border-bottom: 1px solid black;
-
-    div.mainData {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      align-content: flex-start;
-      flex-wrap: wrap;
-
-      width: 100%;
-      margin-top: 5px;
-      padding: 5px;
-
-      div.data {
-        width: 100%;
-        border: 1px solid black;
-
-        h4 {
-          width: 100%;
-          background: $lightBlack;
-          margin: 0px;
-          padding-left: 5px;
-          line-height: 26px;
-          border-bottom: 1px solid black;
-        }
-
-        label {
-          display: flex;
-          width: 100%;
-          line-height: 26px;
-          justify-content: space-between;
-          flex: none;
-
-          span {
-            background: $lightBlack;
-            padding-left: 5px;
-          }
-
-          input,
-          select {
-            color: $white;
-            border: 0px;
-            padding: 0px;
-            background: $black;
-          }
-
-          input {
-            text-align: left;
-            padding-left: 5px;
-          }
-
-          select {
-            text-align: left;
-            font-size: 12px;
-            letter-spacing: 0.5px;
-
-            option {
-              background: $lightBlack;
-            }
-          }
-
-          textarea {
-            color: $white;
-            border: 0px;
-            padding-top: 0px;
-            padding-bottom: 0px;
-            padding-left: 5px;
-            padding-right: 5px;
-            text-align: left;
-            background: $black;
-            font-family: "Signika";
-            height: 26px;
-          }
-
-          &.longspan {
-            span {
-              width: calc(100% - 50px);
-            }
-
-            input,
-            select {
-              width: 50px;
-            }
-          }
-
-          &.shortspan {
-            span {
-              width: 90px;
-            }
-
-            input,
-            select,
-            textarea {
-              width: calc(100% - 90px);
-            }
-
-            textarea {
-              max-width: calc(100% - 90px);
-              min-width: calc(100% - 90px);
-            }
-          }
-
-          &.separation {
-            span {
-              border-top: 5px double $black !important;
-            }
-
-            input,
-            select {
-              border-top: 5px double $lightBlack !important;
-              height: 31px;
-            }
-          }
-
-          &.hidden {
-            display: none;
-          }
-
-          &:not(:first-of-type) {
-            span {
-              border-top: 1px solid $black;
-            }
-
-            input,
-            select,
-            textarea {
-              border-top: 1px solid $lightBlack;
-            }
-          }
-        }
-
-        button {
-          border-left: 0px;
-          border-top: 1px solid black;
-          border-right: 0px;
-          border-bottom: 1px solid black;
-          font-variant: small-caps;
-          border-radius: 0px;
-          color: $white;
-          margin: 0px;
-
-          &.notDisabled {
-            cursor: pointer;
-          }
-
-          &.selected {
-            background: $lightBlack;
-          }
-        }
-      }
-    }
-  }
-
-  div.personnalise {
-    border-top: 1px solid black;
-    border-bottom: 1px solid black;
-
-    div.editor {
-      min-height: 100px;
-    }
-  }
-
-  div.goliath {
-    div.mainData {
-      div.col {
-        width: calc(50% - 5px);
-
-        div.data {
-          width: 100%;
-
-          &:not(:first-of-type) {
-            margin-top: 5px;
-          }
-        }
-      }
-      div.data {
-        display: flex;
-
-        flex: none;
-        flex-wrap: wrap;
-
-        label {
-          &.hidden {
-            display: none;
-          }
-        }
-
-        label.doubleLine,
-        div.doubleLine {
-          width: 50%;
-          flex: none;
-          flex-wrap: wrap;
-
-          > span {
-            width: 100%;
-            padding: 0px;
-            text-align: center;
-          }
-
-          > input {
-            width: 100%;
-            text-align: center;
-            padding: 0px;
-          }
-
-          &:not(:first-of-type) {
-            > span {
-              border-top: 0px;
-              border-left: 1px solid $black;
-            }
-
-            > input {
-              border-left: 1px solid $lightBlack;
-            }
-          }
-        }
-
-        div.double {
-          span {
-            display: inline-block;
-            line-height: 26px;
-            background: $lightBlack;
-            padding-left: 0px;
-          }
-
-          label {
-            display: flex;
-            width: 100%;
-            justify-content: space-between;
-
-            input {
-              width: 50%;
-              text-align: right;
-            }
-
-            span {
-              line-height: 26px;
-              width: 50%;
-              text-align: left;
-              background: $black;
-              padding: 0px;
-            }
-          }
-
-          &:not(:first-of-type) {
-            > label {
-              border-left: 1px solid $lightBlack;
-            }
-          }
-        }
-
-        label.singleLine {
-          width: 100%;
-          flex: none;
-          flex-wrap: wrap;
-
-          span {
-            width: 100%;
-          }
-
-          input {
-            width: 100%;
-            text-align: center;
-            padding: 0px;
-          }
-        }
-      }
-    }
-  }
-
-  div.ghost {
-    h4.separation {
-      border-top: 5px double black;
-    }
-
-    div.mainData {
-      div.data {
-        label {
-          &.middlespan {
-            span {
-              width: 120px;
-            }
-
-            input,
-            select {
-              width: calc(100% - 120px);
-            }
-          }
-
-          &.noseparation {
-            span {
-              border-top: 0px;
-            }
-
-            input,
-            select {
-              border-top: 0px;
-            }
-          }
-        }
-
-        button {
-          &:not(:first-of-type) {
-            border-top: 0px;
-          }
-
-          &:last-of-type {
-            border-bottom: 0px;
-          }
-        }
-      }
-    }
-  }
-
-  div.longbow {
-    h4 {
-      font-variant: small-caps;
-      font-size: 17px;
-    }
-
-    label {
-      &.middlespan {
-        span {
-          width: 120px;
-        }
-
-        input,
-        select {
-          width: calc(100% - 120px);
-        }
-      }
-
-      &.borderBottom {
-        border-bottom: 1px solid $lightBlack;
-      }
-    }
-
-    div.effets,
-    div.distance {
-      display: flex;
-      position: relative;
-      width: 100%;
-      justify-content: space-evenly;
-      flex-wrap: wrap;
-      padding-right: 5px;
-      padding-bottom: 19px;
-      padding-left: 5px;
-      border-top: 1px solid black;
-      align-items: flex-start;
-
-      @include effets();
-
-      &.hidden {
-        display: none;
-      }
-    }
-
-    div.col {
-      width: calc(50% - 5px);
-
-      > div.data {
-        width: 100%;
-
-        &:not(:first-of-type) {
-          margin-top: 5px;
-        }
-      }
-    }
-
-    div.mainData {
-      div.data {
-        > button {
+        button.unselected:first-of-type {
           border-top: 0px;
-          border-bottom: 0px;
-
-          &.selected {
-            border-bottom: 1px solid black;
-          }
         }
       }
 
-      div.dataFull {
-        width: 100%;
-        margin-top: 5px;
-      }
-    }
-  }
-
-  div.mechanic {
-    div.mainData {
-      div.data {
-        div.triple {
-          display: flex;
-          justify-content: space-between;
-
-          > span {
-            display: inline-block;
-            line-height: 26px;
-            background: $lightBlack;
-            padding-left: 5px;
-            border-top: 1px solid $black;
-          }
-
-          label {
-            display: flex;
-            width: calc(100% - 90px);
-            justify-content: space-between;
-
-            input {
-              width: calc(50% - (25px / 2));
-              text-align: right;
-              height: 27px;
-              border-top: 1px solid $lightBlack;
-
-              &:last-of-type {
-                text-align: left;
-              }
-            }
-
-            span {
-              line-height: 26px;
-              width: 25px;
-              text-align: left;
-              background: $black;
-              padding: 0px;
-              border-top: 1px solid $lightBlack;
-            }
-          }
-
-          &.shortspan {
-            > span {
-              width: 90px;
-            }
-          }
-        }
-      }
-    }
-  }
-
-  div.nanoc {
-    div.mainData {
-      div.data {
-        width: 100%;
-      }
-    }
-  }
-
-  div.falcon {
-    div.mainData {
-      div.data {
-        width: 100%;
-
-        label {
-          input {
-            text-align: left;
-            padding-left: 5px;
-          }
-        }
-
-        &:not(:first-of-type) {
-          margin-top: 5px;
-        }
-      }
-    }
-  }
-
-  div.type {
-    div.mainData {
-      div.plainData {
-        width: 100%;
-      }
-
-      div.data {
-        h4 {
-          &.title {
-            font-variant: small-caps;
-            font-size: 17px;
-          }
-
-          &:not(:first-of-type) {
-            border-top: 1px solid black;
-          }
-        }
-
+      &.sarcophage .mainData .data {
         div {
-          display: flex;
-          justify-content: space-between;
-          width: 100%;
-
-          label.doubleLine {
-            width: calc(100% / 3);
-            flex-wrap: wrap;
-
-            span {
-              width: 100%;
-              text-align: center;
-              border-top: 0px;
-              padding: 0px;
-            }
-
-            input {
-              width: 100%;
-              border-top: 0px;
-            }
-
-            &:not(:first-of-type) {
-              span {
-                border-left: 1px solid $black;
-              }
-
-              input {
-                border-left: 1px solid $lightBlack;
-              }
-            }
-          }
-        }
-
-        &:not(:first-of-type) {
-          margin-top: 5px;
-        }
-      }
-    }
-  }
-
-  div.warlord {
-    div.mainData {
-      div.col {
-        width: calc(50% - 5px);
-
-        > * {
-          width: 100%;
-
-          &:not(:first-of-type) {
-            margin-top: 5px;
-          }
-        }
-      }
-
-      div.data {
-        h4 {
-          &.title {
-            font-variant: small-caps;
-            font-size: 17px;
-            border-bottom: 2px solid black;
-          }
-
-          &:not(:first-of-type) {
-            border-top: 1px solid black;
-          }
-        }
-
-        > div {
-          display: flex;
-          width: 100%;
-          line-height: 26px;
-          justify-content: space-between;
-          flex: none;
-
-          > span {
+          &.tableHeader {
+            display: grid;
+            grid-template-columns: 30px 8px 30px max-content;
+            grid-gap: 2px;
             background: $lightBlack;
-            padding-left: 5px;
-          }
-
-          input,
-          select {
-            color: $white;
-            border: 0px;
-            padding: 0px;
-            background: $black;
-          }
-
-          input {
-            text-align: center;
-          }
-
-          select {
-            text-align: left;
-            font-size: 12px;
-            letter-spacing: 0.5px;
-
-            option {
-              background: $lightBlack;
-            }
-          }
-
-          textarea {
-            color: $white;
-            border: 0px;
-            padding-top: 0px;
-            padding-bottom: 0px;
-            padding-left: 5px;
-            padding-right: 5px;
-            text-align: left;
-            background: $black;
-            font-family: "Signika";
-            height: 26px;
-          }
-
-          &.longspan {
-            > span {
-              width: calc(100% - 50px);
-            }
-
-            label {
-              width: 50px;
-
-              span {
-                width: 50%;
-                background: $black;
-                padding: 0px;
-                text-align: left;
-                border-top: 1px solid $lightBlack;
-              }
-
-              input,
-              select {
-                width: 50%;
-                text-align: right;
-                border-radius: 0px;
-                height: 27px;
-              }
-            }
-          }
-
-          &.shortspan {
-            span {
-              width: 90px;
-            }
-
-            input,
-            select,
-            textarea {
-              width: calc(100% - 90px);
-            }
-
-            textarea {
-              max-width: calc(100% - 90px);
-              min-width: calc(100% - 90px);
-            }
-          }
-
-          &.separation {
-            span {
-              border-top: 5px double $black !important;
-            }
-
-            input,
-            select {
-              border-top: 5px double $lightBlack !important;
-              height: 31px;
-            }
-          }
-
-          &.noBorderTop {
-            label {
-              span {
-                border-top: 0px;
-              }
-
-              input,
-              select {
-                height: 26px;
-              }
-            }
-          }
-
-          &:not(:first-of-type) {
-            span {
-              border-top: 1px solid $black;
-            }
-
-            input,
-            select,
-            textarea {
-              border-top: 1px solid $lightBlack;
-            }
-          }
-        }
-
-        label {
-          position: relative;
-
-          input.absolute,
-          select.absolute {
-            position: absolute;
-            right: 0;
-            top: 0;
             height: 100%;
-          }
-
-          &.noBorderTop {
-            span {
-              border-top: 0px;
-            }
-
-            input,
-            select {
-              border-top: 0px;
-            }
-          }
-        }
-      }
-    }
-  }
-
-  div.oriflamme {
-    div.mainData {
-      div.data {
-        div.double {
-          display: flex;
-          justify-content: space-between;
-
-          span {
-            display: inline-block;
-            line-height: 26px;
-            background: $lightBlack;
-            padding-left: 5px;
-            width: 90px;
-          }
-
-          label {
-            display: flex;
-            width: calc(100% - 90px);
-            justify-content: space-between;
-
-            input {
-              width: calc(50% - (26px / 2));
-
-              &:first-of-type {
-                text-align: right;
-              }
-
-              &:last-of-type {
-                text-align: left;
-              }
-            }
-
-            span {
-              line-height: 26px;
-              width: 26px;
-              text-align: left;
-              background: $black;
-              padding: 0px;
-            }
-          }
-
-          &:not(:first-of-type) {
-            > span {
-              border-top: 1px solid $black;
-            }
-
-            label {
-              border-top: 1px solid $lightBlack;
-            }
-          }
-        }
-
-        label.singleSeparation {
-          span {
-            border-top: 1px solid $black;
-          }
-
-          input,
-          select,
-          textarea {
-            border-top: 1px solid $lightBlack;
-          }
-        }
-
-        div.effets {
-          display: flex;
-          position: relative;
-          width: 100%;
-          justify-content: space-evenly;
-          flex-wrap: wrap;
-          padding-right: 5px;
-          padding-bottom: 19px;
-          padding-left: 5px;
-          border-top: 1px solid black;
-          align-items: flex-start;
-
-          @include effets();
-        }
-      }
-    }
-  }
-
-  div.zen {
-    div.mainData {
-      div.data {
-        display: flex;
-        width: 100%;
-        justify-content: space-between;
-        flex-wrap: wrap;
-
-        h4.title {
-          font-variant: small-caps;
-          font-size: 17px;
-        }
-
-        div.fullWidth {
-          display: flex;
-          justify-content: space-between;
-          width: 100%;
-
-          label {
-            border-bottom: 1px solid black;
-            border-right: 1px solid black;
-          }
-        }
-
-        div.demiWidth,
-        label.demiWidth {
-          width: calc(50% - 5px);
-        }
-
-        div.aspect {
-          display: flex;
-          flex-wrap: wrap;
-          margin-top: 5px;
-          border-top: 1px solid black;
-          border-bottom: 1px solid black;
-
-          button {
-            width: 100%;
-
-            &:not(:first-of-type) {
-              margin-top: 5px;
-            }
-
-            &:last-of-type {
-              border-bottom: 0px;
-            }
-          }
-
-          &:nth-of-type(odd) {
-            border-left: 1px solid black;
-          }
-
-          &:nth-of-type(even) {
-            border-right: 1px solid black;
-          }
-
-          &:last-of-type {
-            border-bottom: 0px;
-          }
-        }
-      }
-    }
-  }
-
-  div.sarcophage {
-    div.mainData {
-      div.data {
-        &.fullWidth {
-          display: flex;
-          width: 100%;
-          flex-wrap: wrap;
-        }
-
-        div.line {
-          display: flex;
-          width: 100%;
-          justify-content: space-between;
-
-          h4.PG {
-            width: 100px;
-            font-variant: small-caps;
-            font-size: 17px;
-            border-right: 1px solid $black;
-          }
-
-          h4.bonus {
-            width: calc(100% - 100px);
-            font-variant: small-caps;
-            font-size: 17px;
-          }
-
-          div.PG {
-            display: flex;
-            justify-content: space-between;
-            width: 100px;
-            background: $lightBlack;
             align-items: center;
-            padding-right: 5px;
-            padding-left: 5px;
-            border-right: 1px solid $black;
-
-            input {
-              width: 30px;
-              border: 0px;
-              background: transparent;
-              padding: 0px;
-              text-align: center;
-            }
-
-            span.middle {
-              line-height: 26px;
-              width: 5px;
-
-              &.last {
-                margin-right: auto;
-              }
-            }
-
-            span.label {
-              line-height: 26px;
-              width: 25px;
-              text-align: right;
-
-              &.last {
-                width: 20px;
-              }
-            }
+            align-content: center;
+            padding: 5px;
+            border-bottom: 1px solid black;
 
             &.last {
-              input {
-                width: 61px;
-                text-align: right;
-              }
-            }
-          }
-
-          textarea {
-            width: calc(100% - 100px);
-            color: $white;
-            border: 0px;
-            padding-top: 0px;
-            padding-bottom: 0px;
-            padding-left: 5px;
-            padding-right: 5px;
-            text-align: left;
-            background: $black;
-            font-family: "Signika";
-            height: 26px;
-          }
-
-          &:not(:first-of-type) {
-            border-top: 1px solid black;
-          }
-        }
-
-        &:not(:first-of-type) {
-          margin-top: 5px;
-        }
-      }
-    }
-  }
-
-  div.puppet {
-    div.mainData {
-      div.data {
-        label {
-          position: relative;
-
-          input {
-            position: absolute;
-            right: 0px;
-            height: 100%;
-          }
-        }
-      }
-    }
-  }
-
-  div.discord {
-    div.mainData {
-      div.data {
-        h4.title {
-          font-variant: small-caps;
-          font-size: 17px;
-        }
-
-        label.doubleLine {
-          flex-wrap: wrap;
-          width: calc(100% / 3);
-
-          span {
-            padding: 0px;
-            width: 100%;
-            border-top: 0px;
-            text-align: center;
-          }
-
-          input {
-            width: 100%;
-            border-top: 0px;
-          }
-
-          &:last-of-type {
-            width: calc((100% / 3) + 1px);
-          }
-
-          &:not(:first-of-type) {
-            span {
-              border-left: 1px solid $black;
+              grid-template-columns: 1fr 30px 8px max-content 1fr;
+              border-bottom: 0px;
             }
 
             input {
-              border-left: 1px solid $lightBlack;
+              background: transparent;
+              border: 0px;
+              text-align: center;
+              padding: 0px;
             }
-          }
-        }
-
-        &.fullWidth {
-          display: flex;
-          width: 100%;
-          justify-content: space-between;
-        }
-
-        &:not(:nth-of-type(1)):not(:nth-of-type(2)) {
-          margin-top: 5px;
-        }
-      }
-    }
-  }
-
-  div.morph {
-    div.mainData {
-      div.data {
-        h4 {
-          &.title {
-            font-variant: small-caps;
-            font-size: 17px;
-            border-bottom: 2px solid black;
-          }
-
-          &:not(:first-of-type) {
-            border-top: 1px solid black;
-          }
-        }
-
-        > textarea {
-          color: $white;
-          border: 0px;
-          padding-top: 0px;
-          padding-bottom: 0px;
-          padding-left: 5px;
-          padding-right: 5px;
-          text-align: left;
-          background: $black;
-          font-family: "Signika";
-          height: 26px;
-          min-width: 100%;
-          max-width: 100%;
-        }
-
-        label.doubleLine {
-          width: 50%;
-          flex: none;
-          flex-wrap: wrap;
-
-          > span {
-            width: 100%;
-            padding: 0px;
-            text-align: center;
-          }
-
-          > input {
-            width: 100%;
-            text-align: center;
-            padding: 0px;
-            border-top: 0px;
-          }
-
-          &:not(:first-of-type) {
-            > span {
-              border-top: 0px;
-              border-left: 1px solid $black;
-            }
-
-            > input {
-              border-left: 1px solid $lightBlack;
-            }
-          }
-        }
-
-        label.absolute {
-          position: relative;
-
-          input {
-            position: absolute;
-            right: 0px;
-            height: 100% !important;
-          }
-        }
-
-        label.noSeparation {
-          span,
-          input,
-          select {
-            border-top: 0px;
-          }
-        }
-
-        div.effets {
-          display: flex;
-          position: relative;
-          width: 100%;
-          justify-content: space-evenly;
-          flex-wrap: wrap;
-          padding-right: 5px;
-          padding-bottom: 19px;
-          padding-left: 5px;
-          border-top: 1px solid black;
-          align-items: flex-start;
-
-          @include effets();
-        }
-
-        label.simpleSeparation {
-          border-top: 1px solid black;
-        }
-
-        &.double {
-          display: flex;
-          justify-content: space-between;
-          flex-wrap: wrap;
-        }
-
-        div.double {
-          display: flex;
-          width: 100%;
-          justify-content: space-between;
-          border-top: 1px solid $black;
-
-          div {
-            display: flex;
-            flex-wrap: wrap;
-            width: 50%;
 
             span {
-              display: inline-block;
               text-align: center;
-              width: 100%;
-              line-height: 26px;
-              background: $lightBlack;
-              padding-left: 0px;
-            }
-
-            label {
-              display: flex;
-              width: 100%;
-              justify-content: space-between;
-
-              input {
-                width: 50%;
-                text-align: right;
-              }
-
-              span {
-                line-height: 26px;
-                width: 50%;
-                text-align: left;
-                background: $black;
-                padding: 0px;
-              }
-            }
-
-            &:not(:first-of-type) {
-              > label {
-                border-left: 1px solid $lightBlack;
-              }
-
-              > span {
-                border-left: 1px solid $black;
-              }
             }
           }
         }
 
-        button.noBorderBottom {
+        textarea:last-of-type {
           border-bottom: 0px;
         }
-
-        &:not(:nth-of-type(1)):not(:nth-of-type(2)) {
-          margin-top: 5px;
-        }
-      }
-    }
-  }
-
-  div.companions {
-    div.mainData {
-      div.lion,
-      div.wolf,
-      div.crow {
-        display: flex;
-        width: 100%;
-        border: 1px solid black;
-        margin-top: 5px;
-        flex-wrap: wrap;
-
-        h4.title {
-          font-variant: small-caps;
-          font-size: 17px;
-          border-bottom: 2px solid black;
-          font-weight: bold;
-          line-height: 24px;
-          width: 100%;
-          text-align: center;
-          background: $lightBlack;
-          margin: 0px;
-        }
-
-        h4.header {
-          position: relative;
-
-          i {
-            position: absolute;
-            left: 5px;
-            z-index: 90;
-            margin-top: 4px;
-            cursor: pointer;
-          }
-        }
-
-        div.aspects {
-          display: flex;
-          width: 100%;
-          justify-content: space-between;
-          background: $lightBlack;
-
-          h5 {
-            width: 100%;
-            margin: 0px;
-            line-height: 25px;
-            font-size: 14px;
-            padding-left: 5px;
-            font-weight: normal;
-            text-transform: uppercase;
-          }
-
-          label {
-            display: flex;
-            justify-content: space-between;
-            width: 100%;
-            line-height: 26px;
-            border: 0px;
-            border-top: 1px solid black;
-
-            span {
-              display: inline-block;
-              padding-left: 5px;
-              width: calc(100% - 50px);
-            }
-
-            input {
-              width: 50px;
-              background: $black;
-              text-align: center;
-              border-radius: 0px;
-              border: 0px;
-            }
-
-            &.full {
-              flex-wrap: wrap;
-
-              span {
-                width: 100%;
-                padding: 0px;
-                text-align: center;
-              }
-
-              select {
-                width: 100%;
-                background: $black;
-                text-align: center;
-                border-radius: 0px;
-                border: 0px;
-                color: $white;
-              }
-            }
-          }
-
-          div.col {
-            display: flex;
-            flex-wrap: wrap;
-            width: calc(100% / 5 + 4px);
-
-            &:not(:last-of-type) {
-              border-right: 1px solid black;
-            }
-          }
-        }
-
-        div.derives {
-          display: flex;
-          width: 100%;
-          justify-content: space-between;
-          background: $lightBlack;
-          border-top: 5px double black;
-
-          h5 {
-            width: 100%;
-            margin: 0px;
-            line-height: 25px;
-            font-size: 14px;
-            padding-left: 5px;
-            font-weight: normal;
-            text-transform: uppercase;
-          }
-
-          div.block {
-            position: relative;
-            width: 100%;
-
-            span {
-              display: inline-block;
-              width: 100%;
-              background: $black;
-              text-align: center;
-              line-height: 26px;
-            }
-
-            input {
-              position: absolute;
-              width: calc(50% - 12px);
-              border: 0px;
-              margin: 0px;
-              border-radius: 0px;
-              text-align: center;
-              padding: 0px;
-              background: $black;
-              z-index: 90;
-
-              &:first-of-type {
-                text-align: right;
-              }
-
-              &:last-of-type {
-                text-align: left;
-                right: 0px;
-              }
-            }
-          }
-
-          div.col {
-            display: flex;
-            flex-wrap: wrap;
-            width: calc(100% / 5 + 4px);
-
-            > input {
-              width: 100%;
-              border: 0px;
-              margin: 0px;
-              border-radius: 0px;
-              text-align: center;
-              padding: 0px;
-              background: $black;
-            }
-
-            &:not(:last-of-type) {
-              border-right: 1px solid black;
-            }
-          }
-        }
-
-        div.armes {
-          width: 100%;
-          border-top: 1px solid black;
-          h5 {
-            width: 100%;
-            margin: 0px;
-            line-height: 25px;
-            font-size: 14px;
-            padding-left: 5px;
-            font-weight: normal;
-            text-transform: uppercase;
-            background: $lightBlack;
-          }
-
-          div.line {
-            display: flex;
-            justify-content: space-between;
-            width: 100%;
-
-            input,
-            select {
-              border: 0px;
-              border-radius: 0px;
-              padding: 0px;
-              background: $black;
-            }
-
-            > span {
-              font-variant: small-caps;
-              text-align: center;
-              background: $lightBlack;
-              border-top: 1px solid black;
-
-              &.label {
-                width: calc(100% - (100px * 2) - 150px);
-              }
-
-              &.degats,
-              &.violence {
-                width: 100px;
-              }
-
-              &.portee {
-                width: 150px;
-              }
-
-              &:not(:last-of-type) {
-                border-right: 1px solid black;
-              }
-            }
-
-            > div {
-              &.label {
-                width: calc(100% - (100px * 2) - 150px);
-
-                input {
-                  padding-left: 5px;
-                }
-              }
-
-              &.degats,
-              &.violence {
-                position: relative;
-                width: 100px;
-
-                input {
-                  position: absolute;
-                  width: calc(50% - 12px);
-
-                  &:first-of-type {
-                    text-align: right;
-                  }
-
-                  &:last-of-type {
-                    text-align: left;
-                    right: 0px;
-                  }
-                }
-
-                span {
-                  display: inline-block;
-                  width: 100%;
-                  background: $black;
-                  text-align: center;
-                  line-height: 26px;
-                }
-              }
-
-              &.portee {
-                width: 150px;
-
-                select {
-                  width: 100%;
-                  text-align: center;
-                  color: $white;
-
-                  option {
-                    background: $black;
-                  }
-                }
-              }
-
-              &:not(:last-of-type) {
-                border-right: 1px solid black;
-              }
-            }
-
-            &.separation {
-              border-top: 5px double black;
-            }
-          }
-
-          div.effets {
-            display: flex;
-            position: relative;
-            width: 100%;
-            justify-content: space-evenly;
-            flex-wrap: wrap;
-            padding-right: 5px;
-            padding-bottom: 19px;
-            padding-left: 5px;
-            border-top: 1px solid black;
-            align-items: flex-start;
-
-            @include effets();
-          }
-        }
-
-        div.configurations {
-          display: flex;
-          flex-wrap: wrap;
-          width: 100%;
-          justify-content: space-between;
-          align-items: flex-start;
-          border-top: 1px solid black;
-
-          h5 {
-            width: 100%;
-            margin: 0px;
-            line-height: 25px;
-            font-size: 14px;
-            padding-left: 5px;
-            font-weight: normal;
-            text-transform: uppercase;
-            background: $lightBlack;
-          }
-
-          div.configuration {
-            width: calc((100% / 2) - 10px);
-            margin-top: 5px;
-            margin-left: 5px;
-            margin-right: 5px;
-            margin-bottom: 5px;
-            border: 1px solid black;
-
-            h6 {
-              width: 100%;
-              margin: 0px;
-              line-height: 25px;
-              font-size: 15px;
-              padding-left: 5px;
-              font-weight: normal;
-              font-variant: small-caps;
-              background: $lightBlack;
-            }
-
-            textarea {
-              color: $white;
-              border: 0px;
-              padding-top: 0px;
-              padding-bottom: 0px;
-              padding-left: 5px;
-              padding-right: 5px;
-              text-align: left;
-              background: $black;
-              font-family: "Signika";
-              height: 26px;
-              border-radius: 0px;
-            }
-
-            label {
-              display: flex;
-              width: 100%;
-              line-height: 26px;
-              justify-content: space-between;
-              flex: none;
-
-              span {
-                background: $lightBlack;
-                padding-left: 5px;
-              }
-
-              input,
-              select {
-                color: $white;
-                border: 0px;
-                padding: 0px;
-                background: $black;
-                border-radius: 0px;
-              }
-
-              input {
-                text-align: center;
-              }
-
-              select {
-                text-align: left;
-                font-size: 12px;
-                letter-spacing: 0.5px;
-                border-radius: 0px;
-
-                option {
-                  background: $lightBlack;
-                }
-              }
-
-              &.longspan {
-                span {
-                  width: calc(100% - 50px);
-                }
-
-                input,
-                select {
-                  width: 50px;
-                }
-              }
-
-              &.longspanWDice {
-                span.label {
-                  width: calc(100% - 50px);
-                }
-
-                input,
-                select {
-                  width: 39px;
-                  margin-left: auto;
-                  text-align: right;
-                }
-
-                span.dice {
-                  width: 11px;
-                  padding: 0px;
-                  line-height: 24px;
-                  background: $black;
-                  border-top-color: $lightBlack;
-                }
-              }
-
-              &.longspanWSante {
-                span.label {
-                  width: calc(100% - 50px);
-                }
-
-                input,
-                select {
-                  width: 33px;
-                  margin-left: auto;
-                  text-align: right;
-                }
-
-                span.sante {
-                  width: 17px;
-                  padding: 0px;
-                  line-height: 24px;
-                  background: $black;
-                  border-top-color: $lightBlack;
-                }
-              }
-
-              &.longspanWArmure {
-                span.label {
-                  width: calc(100% - 50px);
-                }
-
-                input,
-                select {
-                  width: 33px;
-                  margin-left: auto;
-                  text-align: right;
-                }
-
-                span.armure {
-                  width: 17px;
-                  padding: 0px;
-                  line-height: 24px;
-                  background: $black;
-                  border-top-color: $lightBlack;
-                }
-              }
-
-              &.longspanWDegats,
-              &.longspanWViolence {
-                span.label {
-                  width: calc(100% - 50px);
-                }
-
-                input,
-                select {
-                  width: 25px;
-                  margin-left: auto;
-                  text-align: right;
-                }
-
-                span.degats,
-                span.violence {
-                  width: 25px;
-                  text-align: left;
-                  padding: 0px;
-                  line-height: 24px;
-                  background: $black;
-                  border-top-color: $lightBlack;
-                }
-              }
-
-              &.shortspan {
-                span {
-                  width: 90px;
-                }
-
-                input,
-                select,
-                textarea {
-                  width: calc(100% - 90px);
-                }
-
-                textarea {
-                  max-width: calc(100% - 90px);
-                  min-width: calc(100% - 90px);
-                }
-              }
-
-              &.separation {
-                span {
-                  border-top: 5px double $black !important;
-                }
-
-                input,
-                select {
-                  border-top: 5px double $lightBlack !important;
-                  height: 31px;
-                }
-              }
-
-              &.hidden {
-                display: none;
-              }
-
-              &:first-of-type {
-                border-top: 1px solid black;
-              }
-
-              &:not(:first-of-type) {
-                span {
-                  border-top: 1px solid $black;
-                }
-
-                input,
-                select,
-                textarea {
-                  border-top: 1px solid $lightBlack;
-                }
-              }
-            }
-
-            span.title {
-              display: block;
-              background: $lightBlack;
-              width: 100%;
-              padding-left: 5px;
-              line-height: 26px;
-              border-top: 1px solid black;
-            }
-
-            div.effets {
-              display: flex;
-              position: relative;
-              width: 100%;
-              justify-content: space-evenly;
-              flex-wrap: wrap;
-              padding-right: 5px;
-              padding-bottom: 19px;
-              padding-left: 5px;
-              border-top: 1px solid black;
-              align-items: flex-start;
-
-              @include effets();
-            }
-          }
-        }
-
-        div.lionSlots {
-          display: flex;
-          flex-wrap: wrap;
-          width: 100%;
-          justify-content: space-between;
-          align-items: flex-start;
-          border-top: 1px solid black;
-
-          h5 {
-            width: 100%;
-            margin: 0px;
-            line-height: 25px;
-            font-size: 14px;
-            padding-left: 5px;
-            font-weight: normal;
-            text-transform: uppercase;
-            background: $lightBlack;
-          }
-
-          div.line {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            border-top: 1px solid $black;
-
-            label {
-              display: grid;
-              grid-template-columns: 1fr;
-              flex-wrap: wrap;
-
-              span {
-                display: inline-block;
-                width: 100%;
-                font-variant: small-caps;
-                text-align: center;
-                background: $lightBlack;
-                padding-top: 5px;
-              }
-
-              input {
-                width: 100%;
-                border-radius: 0px;
-                border-top: 1px solid $lightBlack;
-                border-left: 0px;
-                border-right: 0px;
-                border-bottom: 0px;
-                text-align: center;
-              }
-
-              &:not(:last-of-type) {
-                span {
-                  border-right: 1px solid $black;
-                }
-
-                input {
-                  border-right: 1px solid $lightBlack;
-                }
-              }
-            }
-          }
-        }
       }
 
-      div.crow {
-        div.debordement {
-          display: flex;
-          width: 100%;
-          justify-content: space-between;
-          border-top: 5px double black;
-          align-items: flex-start;
-
-          h5 {
-            width: 100%;
-            margin: 0px;
-            line-height: 25px;
-            font-size: 14px;
-            padding-left: 5px;
-            font-weight: normal;
-            text-transform: uppercase;
-          }
-
-          div.block {
-            position: relative;
-            width: 100%;
-
-            span {
-              display: inline-block;
-              width: 100%;
-              background: $black;
-              text-align: center;
-              line-height: 26px;
-            }
-
-            input {
-              position: absolute;
-              width: calc(50% - 12px);
-              border: 0px;
-              margin: 0px;
-              border-radius: 0px;
-              text-align: center;
-              padding: 0px;
-              background: $black;
-              z-index: 90;
-
-              &:first-of-type {
-                text-align: right;
-              }
-
-              &:last-of-type {
-                text-align: left;
-                right: 0px;
-              }
-            }
-          }
-
-          div.col {
-            display: flex;
-            flex-wrap: wrap;
-            width: calc(100% / 5 + 4px);
-            background: $lightBlack;
-            border-bottom: 1px solid black;
-
-            > input {
-              width: 100%;
-              border: 0px;
-              margin: 0px;
-              border-radius: 0px;
-              text-align: center;
-              padding: 0px;
-              background: $black;
-            }
-
-            &:not(:last-of-type) {
-              border-right: 1px solid black;
-            }
-          }
-
-          textarea {
-            width: calc(((100% / 5) - 1px) * 4);
-
-            color: $white;
-            border: 0px;
-            padding-top: 0px;
-            padding-bottom: 0px;
-            padding-left: 5px;
-            padding-right: 5px;
-            text-align: left;
-            background: $black;
-            font-family: "Signika";
-            height: 26px;
-            border-radius: 0px;
-
-            border-left: 1px solid black;
-            border-bottom: 1px solid black;
-          }
-        }
-      }
-
-      div.wolf,
-      div.crow {
-        margin-top: 10px;
-      }
-
-      div.img {
-        display: grid;
-        grid-template-columns: 160px 160px 160px;
-        width: 100%;
-        justify-content: space-between;
-        text-align: center;
-        margin-top: 10px;
-
-        span {
-          font-variant: small-caps;
-          font-size: 18px;
+      &.longbow .mainData .data {
+        div.blockEffets {
+          margin-top: 0px;
         }
 
-        img {
-          border-color: $white;
-          background: $lightBlack;
-          margin-right: 0px;
-          object-fit: contain;
-          height: 100%;
-        }
-      }
-    }
-  }
+        &.liste3 {
+          button {
+            border-top: 0px;
 
-  div.illumination {
-    div.mainData {
-      div.col {
-        width: calc(50% - 5px);
-
-        div.data {
-          width: 100%;
-
-          h4 {
-            &.title {
-              font-variant: small-caps;
-              font-size: 17px;
+            &.selected {
+              border-bottom: 1px solid black;
             }
-          }
-
-          label.double {
-            span.title {
-              width: calc(100% - 50px);
-            }
-
-            span.special {
-              width: 25px;
-              background: $black;
-              text-align: left;
-              border-top: 1px solid $lightBlack;
-              padding: 0px;
-              line-height: 24px;
-            }
-
-            input,
-            select {
-              width: 25px;
-              text-align: right;
-            }
-          }
-
-          label.triple {
-            span.title {
-              width: calc(100% - 50px);
-            }
-
-            span.special {
-              width: 10px;
-              background: $black;
-              text-align: left;
-              border-top: 1px solid $lightBlack;
-              padding: 0px;
-              line-height: 24px;
-            }
-
-            input,
-            select {
-              width: 20px;
-
-              &:first-of-type {
-                text-align: right;
-              }
-
-              &:last-of-type {
-                text-align: left;
-              }
-            }
-          }
-
-          textarea {
-            color: $white;
-            border: 0px;
-            padding-top: 0px;
-            padding-bottom: 0px;
-            padding-left: 5px;
-            padding-right: 5px;
-            text-align: left;
-            background: $black;
-            font-family: "Signika";
-            height: 26px;
-          }
-
-          label.separation {
-            span.special {
-              border-top: 5px double $lightBlack !important;
-              line-height: 25px;
-            }
-          }
-
-          label.noSeparation {
-            span {
-              border-top: 0px;
-            }
-
-            input,
-            select {
-              border-top: 0px;
-            }
-          }
-
-          h4.separation {
-            border-top: 5px double $black;
-          }
-
-          div.effets {
-            display: flex;
-            position: relative;
-            width: 100%;
-            justify-content: space-evenly;
-            flex-wrap: wrap;
-            padding-right: 5px;
-            padding-bottom: 19px;
-            padding-left: 5px;
-            border-top: 1px solid black;
-            align-items: flex-start;
-
-            @include effets();
-          }
-
-          &:not(:first-of-type) {
-            margin-top: 10px;
-          }
-        }
-      }
-    }
-  }
-
-  div.rage {
-    div.mainData {
-      div.full {
-        width: 100%;
-        margin-top: 10px;
-
-        h4 {
-          &.title {
-            font-variant: small-caps;
-            font-size: 17px;
           }
         }
 
-        textarea {
-          color: $white;
-          border: 0px;
-          padding-top: 0px;
-          padding-bottom: 0px;
-          padding-left: 5px;
-          padding-right: 5px;
-          text-align: left;
-          background: $black;
-          font-family: "Signika";
-          height: 26px;
-        }
-
-        div.table {
-          display: flex;
-          width: 100%;
-          justify-content: space-between;
-          align-items: flex-start;
-          border-top: 1px solid black;
-
-          div.col1 {
-            display: flex;
-            flex-wrap: wrap;
-            width: calc((100% / 5) + 10px);
-
-            span {
-              display: inline-block;
-              width: 100%;
-              line-height: 26px;
-              padding-right: 5px;
-
-              &:first-of-type {
-                text-align: center;
-                background: $lightBlack;
-                font-variant: small-caps;
-              }
-
-              &:not(:first-of-type) {
-                text-align: right;
-                border-top: 1px solid black;
-              }
-            }
-          }
-
-          div.colA {
-            display: flex;
-            flex-wrap: wrap;
-            width: calc((100% / 5) - (10px / 4));
-            border-left: 1px solid black;
-
-            > span {
-              display: inline-block;
-              width: 100%;
-              line-height: 26px;
-              text-align: center;
-              background: $lightBlack;
-              font-variant: small-caps;
-            }
-
-            div {
-              display: flex;
-              width: 100%;
-              justify-content: center;
-              border-top: 1px solid black;
-
-              input {
-                width: 15px;
-                min-width: 0px;
-                padding: 0px;
-                background: transparent;
-                border-radius: 0px;
-                border: 0px;
-
-                &:nth-of-type(1) {
-                  text-align: right;
-                }
-
-                &:nth-of-type(2) {
-                  text-align: left;
-                }
-
-                &:nth-of-type(3) {
-                  text-align: center;
-                }
-              }
-
-              span {
-                display: inline-block;
-                width: 9px;
-                line-height: 26px;
-              }
-            }
-          }
-        }
-      }
-
-      div.col {
-        display: flex;
-        width: calc(50% - 5px);
-        align-items: flex-start;
-        flex-wrap: wrap;
-        margin-top: 10px;
-
-        div.data {
-          width: 100%;
-
-          h4 {
-            &.title {
-              font-variant: small-caps;
-              font-size: 17px;
-            }
-          }
-
-          h4.separation {
-            border-top: 5px double $black;
-          }
-
-          textarea {
-            color: $white;
-            border: 0px;
-            padding-top: 0px;
-            padding-bottom: 0px;
-            padding-left: 5px;
-            padding-right: 5px;
-            text-align: left;
-            background: $black;
-            font-family: "Signika";
-            height: 26px;
-          }
-
-          label.middlespan {
-            span {
-              width: 50%;
-            }
-
-            input,
-            select,
-            textarea {
-              width: 50%;
-              text-align: center;
-            }
-
-            select {
-              padding-left: 15px;
-            }
-
-            textarea {
-              max-width: 50%;
-              min-width: 50%;
-            }
-          }
-
-          label.wBlock {
-            label.block {
-              display: flex;
-              width: 50%;
-              background: $black;
-              justify-content: center;
-
-              input,
-              select {
-                width: 50%;
-                text-align: right;
-              }
-
-              span {
-                display: inline-block;
-                line-height: 24px;
-                width: 50%;
-                text-align: left;
-                padding: 0px;
-                background: transparent;
-                border-top: 1px solid $lightBlack;
-              }
-            }
-          }
-
-          label.double {
-            span.title {
-              width: calc(100% - 50px);
-            }
-
-            span.special {
-              width: 25px;
-              background: $black;
-              text-align: left;
-              border-top: 1px solid $lightBlack;
-              padding: 0px;
-              line-height: 24px;
-            }
-
-            input,
-            select {
-              width: 25px;
-              text-align: right;
-            }
-          }
-
-          label.separation {
-            span.special {
-              border-top: 5px double $lightBlack !important;
-              line-height: 25px;
-            }
-          }
-
-          label.noSeparation {
-            span {
-              border-top: 0px;
-            }
-
-            input,
-            select {
-              border-top: 0px;
-            }
-          }
-
-          label.hide {
-            display: none;
-          }
-
-          &:not(:first-of-type) {
-            margin-top: 10px;
-          }
-        }
-      }
-    }
-  }
-
-  div.totem {
-    div.mainData {
-      div.data {
-        div.double {
-          display: flex;
-          width: 100%;
-          line-height: 26px;
-          justify-content: space-between;
-          flex: none;
-
-          > span {
-            width: calc(100% - 25px - 75px);
-            background: $lightBlack;
-            padding-left: 5px;
-          }
-
-          input,
-          select {
-            width: 25px;
-            color: $white;
-            border: 0px;
-            padding: 0px;
-            background: $black;
-            border-radius: 0px;
-          }
-
-          input {
-            text-align: right;
-            padding-right: 5px;
-          }
-
-          label {
-            display: flex;
-            width: 100px;
-            justify-content: space-between;
-
-            span {
-              width: 75px;
-              background: $black;
-              padding: 0px;
-            }
-          }
-
-          &:not(:first-of-type) {
-            > span {
-              border-top: 1px solid $black;
-            }
-
-            input,
-            select,
-            textarea {
-              border-top: 1px solid $lightBlack;
-            }
-
-            label {
-              span {
-                border-top: 1px solid $lightBlack;
-              }
-            }
+        &.base {
+          div.blockEffets {
+            border-top: 0px;
           }
         }
       }

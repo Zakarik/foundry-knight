@@ -1,0 +1,128 @@
+<div class="data">
+  <h4 class="header">
+    {{~> knight.jsToggle inverted=true}} {{@root/item/system/capacites/selected/changeling/label}}
+  </h4>
+  <h4>{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+  <label class="inputWithLabel">
+    <span class="label"
+      >{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.CHANGELING.ENERGIE.Personnelle"}}</span
+    >
+    <input type="number" name="{{path}}.energie.personnel" value="{{energie.personnel}}" min="0" />
+  </label>
+  <label class="inputWithLabel">
+    <span class="label"
+      >{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.CHANGELING.ENERGIE.Etendue"}}</span
+    >
+    <input type="number" name="{{path}}.energie.etendue" value="{{energie.etendue}}" min="0" />
+  </label>
+  <label class="inputWithLabel">
+    <span class="label"
+      >{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.CHANGELING.ENERGIE.ParFauxEtres"}}</span
+    >
+    <input
+      type="number"
+      name="{{path}}.energie.fauxEtre.value"
+      value="{{energie.fauxEtre.value}}"
+      min="0"
+    />
+  </label>
+  <label class="inputWithLabel forceDouble">
+    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.CHANGELING.FauxEtresMax"}}</span>
+    <input
+      type="number"
+      name="{{path}}.energie.fauxEtre.max"
+      value="{{energie.fauxEtre.max}}"
+      min="0"
+    />
+  </label>
+  <label class="selectWithLabel forceDouble">
+    <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+    <select name="{{path}}.activation">
+      {{selectOptions (getList 'activation3sec') selected=activation localize=true}}
+    </select>
+  </label>
+  <div class="textareaWithLabel">
+    <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+    <textarea
+      name="{{path}}.duree"
+      data-capacite="changeling"
+      data-type="duree"
+      data-min="50"
+      data-key="{{key}}"
+      data-evolution="true"
+      style="height:{{textarea.duree}}px;"
+    >
+{{duree}}</textarea
+    >
+  </div>
+  <div class="textareaWithLabel">
+    <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+    <textarea
+      name="{{path}}.portee"
+      data-capacite="changeling"
+      data-type="portee"
+      data-min="50"
+      data-key="{{key}}"
+      data-evolution="true"
+      style="height:{{textarea.portee}}px;"
+    >
+{{portee}}</textarea
+    >
+  </div>
+
+  <div>
+    {{~> knight.item.btnToggle value=desactivationexplosive.acces path=(concat path
+    '.desactivationexplosive.acces')
+    localize="KNIGHT.ITEMS.ARMURE.CAPACITES.CHANGELING.DesactivationExplosive" }}
+    <label class="selectWithLabel"
+      style="{{ifThen desactivationexplosive.acces '' 'display:none;'}}"
+    >
+      <span class="label">{{localize "KNIGHT.PORTEE.Label"}}</span>
+      <select name="{{path}}.desactivationexplosive.portee">
+        {{selectOptions (getList 'porteerestreint') selected=desactivationexplosive.portee
+        localize=true}}
+      </select>
+    </label>
+    <div style="{{ifThen desactivationexplosive.acces '' 'display:none;'}}">
+      <div class="diceWithLabel">
+        <span class="label">{{localize "KNIGHT.AUTRE.Degats"}}</span>
+        <div>
+          <input
+            type="number"
+            name="{{path}}.desactivationexplosive.degats.dice"
+            value="{{desactivationexplosive.degats.dice}}"
+            min="0"
+          />
+          <span class="dice">D6+</span>
+          <input
+            type="number"
+            name="{{path}}.desactivationexplosive.degats.fixe"
+            value="{{desactivationexplosive.degats.fixe}}"
+            min="0"
+          />
+        </div>
+      </div>
+      <div class="diceWithLabel">
+        <span class="label">{{localize "KNIGHT.AUTRE.Violence"}}</span>
+        <div>
+          <input
+            type="number"
+            name="{{path}}.desactivationexplosive.violence.dice"
+            value="{{desactivationexplosive.violence.dice}}"
+            min="0"
+          />
+          <span class="dice">D6+</span>
+          <input
+            type="number"
+            name="{{path}}.desactivationexplosive.violence.fixe"
+            value="{{desactivationexplosive.violence.fixe}}"
+            min="0"
+          />
+        </div>
+      </div>
+    </div>
+    {{#if desactivationexplosive.acces}} {{~> knight.armure.capacites.common.effects
+    liste=desactivationexplosive.effets.liste type='changeling' path=(concat "evolutions.liste." key
+    ".capacites.changeling.desactivationexplosive.effets")}} {{/if}}
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{@root/item/system/special/selected/apeiron/label}}
+    </h4>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.BONUS.Espoir"}}</span>
+        <input type="number"  name="system.evolutions.liste.{{key}}.special.apeiron.espoir.bonus" min="0" value="{{espoir.bonus}}"
+        />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.REDUCTION.Espoir"}}</span>
+        <input type="number"  name="system.evolutions.liste.{{key}}.special.apeiron.espoir.reduction.value" min="0" value="{{espoir.reduction.value}}"
+        />
+    </label>
+</div>

@@ -1,0 +1,27 @@
+<div class="dataCapacity zen">
+    {{~> knight.armure.capacites.common.header}}
+
+    <fieldset class="mainData" {{ifThen softlock 'disabled' ''}}>
+        <div class="data">
+            <h4 class="title">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ZEN.Caracteristiques"}}</h4>
+            <div>
+                <label class="inputWithLabel demiWidth">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.ZEN.Difficulte"}}</span>
+                    <input type="number" name="{{path}}.difficulte" value="{{difficulte}}" min="0"/>
+                </label>
+            </div>
+            {{#each aspects as | key aspect|}}
+                <div class="aspect">
+                    <h4>{{getAspect aspect}}</h4>
+                    {{#each key.caracteristiques as | keyCarac caracteristique|}}
+                        {{~> knight.item.btnToggle
+                            value=keyCarac.value
+                            path=(concat ../../path ".aspects." aspect ".caracteristiques." caracteristique ".value")
+                            localize=(getCarac caracteristique)
+                        }}
+                    {{/each}}
+                </div>
+            {{/each}}
+        </div>
+    </fieldset>
+</div>

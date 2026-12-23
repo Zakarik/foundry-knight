@@ -1,0 +1,52 @@
+
+<div class="dataCapacity puppet">
+    {{~> knight.armure.capacites.common.header}}
+
+    <fieldset class="mainData" {{ifThen softlock 'disabled' ''}}>
+        <div class="data">
+            <h4>{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.PUPPET.Ordre"}}</span>
+                <input type="number" name="{{path}}.energie.ordre" value="{{energie.ordre}}"/>
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.PUPPET.Creature"}}</span>
+                <input type="number" name="{{path}}.energie.supplementaire" value="{{energie.supplementaire}}"/>
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.PUPPET.Prolonger"}}</span>
+                <input type="number" name="{{path}}.energie.prolonger" value="{{energie.prolonger}}"/>
+            </label>
+            <label class="selectWithLabel">
+                <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                <select name="{{path}}.activation">
+                    {{selectOptions (getList 'activationsimple') selected=activation localize=true}}
+                </select>
+            </label>
+            <div class="textareaWithLabel">
+                <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                <textarea data-capacite="puppet" data-type="duree" data-min="50" style="height:{{textarea.duree}}px;" name="{{path}}.duree">{{duree}}</textarea>
+            </div>
+        </div>
+
+        <div class="data">
+            <h4>{{localize "KNIGHT.LATERAL.Flux"}}</h4>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.PUPPET.Ordre"}}</span>
+                <input type="number" name="{{path}}.flux.ordre" value="{{flux.ordre}}"/>
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.PUPPET.Creature"}}</span>
+                <input type="number" name="{{path}}.flux.supplementaire" value="{{flux.supplementaire}}"/>
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.PUPPET.Prolonger"}}</span>
+                <input type="number" name="{{path}}.flux.prolonger" value="{{flux.prolonger}}"/>
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.PUPPET.Max"}}</span>
+                <input type="number" name="{{path}}.creatures" value="{{creatures}}"/>
+            </label>
+        </div>
+    </fieldset>
+</div>

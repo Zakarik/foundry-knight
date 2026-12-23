@@ -1,0 +1,25 @@
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{@root/item/system/capacites/selected/forward/label}}
+    </h4>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+        <input type="number"  name="{{path}}.energie"
+        value="{{energie}}"
+        min="0"
+         />
+    </label>
+    <label class="selectWithLabel">
+        <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+        <select name="{{path}}.activation" >
+            {{selectOptions (getList 'activationsimple') selected=activation localize=true}}
+        </select>
+    </label>
+    <div class="textareaWithLabel">
+        <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+        <textarea name="{{path}}.duree"
+        data-capacite="forward" data-type="duree" data-min="50" data-evolution="true" data-key="{{key}}" style="height:{{textarea.duree}}px;"
+        >{{duree}}</textarea>
+    </div>
+</div>

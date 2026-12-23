@@ -1846,15 +1846,11 @@ KNIGHT.personnalise = {
 KNIGHT.rage = {
   description: "KNIGHT.ITEMS.ARMURE.CAPACITES.RAGE.Description",
   duree: "KNIGHT.DUREE.ConflitTuer",
-  comboBonus: "KNIGHT.ITEMS.ARMURE.CAPACITES.RAGE.COMBOS.Bonus",
-  comboNoBonus: "KNIGHT.ITEMS.ARMURE.CAPACITES.RAGE.COMBOS.NoBonus",
-  comboInterdits: "KNIGHT.ITEMS.ARMURE.CAPACITES.RAGE.COMBOS.Interdits",
-  comboNoInterdits: "KNIGHT.ITEMS.ARMURE.CAPACITES.RAGE.COMBOS.NoInterdits",
-  blaze: {
-    description: "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.BLAZE.Description",
-  },
   nourri: {
     description: "KNIGHT.ITEMS.ARMURE.CAPACITES.RAGE.NOURRI.Description",
+  },
+  blaze: {
+    description: "KNIGHT.ITEMS.ARMURE.CAPACITES.ILLUMINATION.BLAZE.Description",
   },
   rage: {
     description: "KNIGHT.ITEMS.ARMURE.CAPACITES.RAGE.RAGE.Description",

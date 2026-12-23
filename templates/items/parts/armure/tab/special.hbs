@@ -1,0 +1,31 @@
+<div class="{{tabs.special.cssClass}}" data-group="primary" data-tab="special">
+  <h2 class="header">
+    {{~> knight.jsToggle inverted=true}}
+    {{localize "KNIGHT.SPECIAL.Label"}}
+  </h2>
+  <div class="add">
+    <button
+      data-action="addSpecial"
+      data-capacity="{{systemData.special.actuel}}">
+      {{localize "KNIGHT.AUTRE.Ajouter"}}
+    </button>
+    <select name="system.special.actuel">
+      {{selectOptions
+        systemData.special.liste
+        selected=systemData.special.actuel
+        localize=true
+        blank=""
+        valueAttr="key"
+        labelAttr="label"
+      }}
+    </select>
+  </div>
+
+  <!--{{#each (prepareArmorCapacity systemData.capacites.selected)}}
+    {{#if personnalise}}
+      {{~> knight.armure.capacites.personnalise path=(concat "system.capacites.selected.personnalise." id)}}
+    {{else}}
+      {{~> (concat "knight.armure.capacites." id) path=(concat "system.capacites.selected." id)}}
+    {{/if}}
+  {{/each}}-->
+</div>

@@ -1,0 +1,11 @@
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{@root/item/system/special/selected/porteurlumiere/label}}
+    </h4>
+    <h4>{{localize "KNIGHT.BONUS.Effets"}}</h4>
+    {{~> knight.armure.capacites.common.effects
+        liste=bonus.effets.liste
+        type='porteurlumiere'
+        path=(concat "evolutions.liste." key ".special.porteurlumiere.bonus.effets")}}
+</div>

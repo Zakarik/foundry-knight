@@ -1,0 +1,51 @@
+<div class="data">
+  <h4 class="header">
+    {{~> knight.jsToggle inverted=true}} {{@root/item/system/capacites/selected/ascension/label}}
+  </h4>
+  <h4>{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+  <label class="inputWithLabel">
+    <span class="label">{{localize "KNIGHT.AUTRE.Minimum"}}</span>
+    <input
+      type="number"
+      name="{{path}}.energie.min"
+      value="{{energie.min}}"
+      min="0"
+      max="{{energie.max}}"
+    />
+  </label>
+  <label class="inputWithLabel">
+    <span class="label">{{localize "KNIGHT.AUTRE.Maximum"}}</span>
+    <input
+      type="number"
+      name="{{path}}.energie.max"
+      value="{{energie.max}}"
+      min="{{energie.min}}"
+    />
+  </label>
+  <label class="inputWithLabel separation">
+    <span class="label">{{localize "KNIGHT.AUTRE.GainImpregnation"}}</span>
+    <input type="number" name="{{path}}.impregnation" value="{{impregnation}}" min="0" />
+  </label>
+  <label class="selectWithLabel separation">
+    <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+    <select name="{{path}}.activation">
+      {{selectOptions (getList 'activation6sec') selected=activation localize=true}}
+    </select>
+  </label>
+  <div class="textareaWithLabel">
+    <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+    <textarea
+      data-capacite="ascension"
+      data-type="duree"
+      data-min="50"
+      data-evolution="true"
+      data-key="{{key}}"
+      style="height:{{textarea.duree}}px;"
+      name="{{path}}.duree"
+    >
+{{duree}}</textarea
+    >
+  </div>
+  {{~> knight.item.btnToggle value=sansarmure.acces path=(concat path ".sansarmure.acces")
+  localize="KNIGHT.ITEMS.ARMURE.CAPACITES.ASCENSION.SansArmure" }}
+</div>

@@ -1,0 +1,60 @@
+
+<div class="dataCapacity mechanic">
+    {{~> knight.armure.capacites.common.header}}
+
+    <fieldset class="mainData" {{ifThen softlock 'disabled' ''}}>
+        <div class="data">
+            <h4>{{localize "KNIGHT.AUTRE.Contact"}}</h4>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+                <input type="number" name="{{path}}.energie.contact" value="{{energie.contact}}"/>
+            </label>
+            <label class="selectWithLabel">
+                <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                <select name="{{path}}.activation.contact" >
+                    {{selectOptions (getList 'activation') selected=activation.contact localize=true}}
+                </select>
+            </label>
+            <div class="diceWithLabel forceDouble">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.MECHANIC.Reparation"}}</span>
+                <div>
+                    <input type="number" name="{{path}}.reparation.contact.dice" value="{{reparation.contact.dice}}"/>
+                    <span class="dice">{{localize "KNIGHT.JETS.Des-short"}}6+</span>
+                    <input type="number" name="{{path}}.reparation.contact.fixe" value="{{reparation.contact.fixe}}"/>
+                </div>
+            </div>
+            <div class="textareaWithLabel">
+                <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                <textarea name="{{path}}.reparation.contact.duree"
+                data-capacite="mechanic" data-type="dureeContact" data-min="50" style="height:{{textarea.dureeContact}}px;">{{reparation.contact.duree}}</textarea>
+            </div>
+        </div>
+
+        <div class="data">
+            <h4>{{localize "KNIGHT.AUTRE.Distance"}}</h4>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+                <input type="number" name="{{path}}.energie.distance" value="{{energie.distance}}"/>
+            </label>
+            <label class="selectWithLabel">
+                <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                <select name="{{path}}.activation.distance" >
+                    {{selectOptions (getList 'activationsimple') selected=activation.distance localize=true}}
+                </select>
+            </label>
+            <div class="diceWithLabel forceDouble">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.MECHANIC.Reparation"}}</span>
+                <div>
+                    <input type="number" name="{{path}}.reparation.distance.dice" value="{{reparation.distance.dice}}"/>
+                    <span class="label">{{localize "KNIGHT.JETS.Des-short"}}6+</span>
+                    <input type="number" name="{{path}}.reparation.distance.fixe" value="{{reparation.distance.fixe}}"/>
+                </div>
+            </div>
+            <div class="textareaWithLabel">
+                <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                <textarea name="{{path}}.reparation.distance.duree"
+                data-capacite="mechanic" data-type="dureeDistance" data-min="50" style="height:{{textarea.dureeDistance}}px;">{{reparation.distance.duree}}</textarea>
+            </div>
+        </div>
+    </fieldset>
+</div>

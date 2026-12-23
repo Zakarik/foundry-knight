@@ -1,0 +1,120 @@
+
+<div class="dataCapacity goliath">
+
+    {{~> knight.armure.capacites.common.header}}
+
+    <fieldset class="mainData" {{ifThen softlock 'disabled' ''}}>
+        <div class="col">
+            <div class="data">
+                <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.GOLIATH.TailleBonus"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.AUTRE.Maximum-short"}}</span>
+                    <input type="number" name="{{path}}.taille.max"
+                    value="{{taille.max}}"
+                    min="0" />
+                </label>
+
+                <label class="inputWithLabel double">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Energie"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.GOLIATH.MBonus"}}</span>
+                    <input type="number" name="{{path}}.energie"
+                    value="{{energie}}"
+                    min="0" />
+                </label>
+
+                <label class="selectWithLabel double">
+                    <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                    <select name="{{path}}.activation" {{#if this.softlock}}disabled{{/if}}>
+                        {{selectOptions (getList 'activationsimple') selected=activation localize=true}}
+                    </select>
+                </label>
+
+                <div class="textareaWithLabel">
+                    <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                    <textarea name="{{path}}.duree"
+                    data-capacite="goliath" data-type="duree" data-min="50" style="height:{{textarea.duree}}px;">{{duree}}</textarea>
+                </div>
+            </div>
+
+            <div class="data">
+                <h4>{{localize "KNIGHT.BONUS.Succes"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.GOLIATH.Metre"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ASPECTS.CHAIR.CARACTERISTIQUES.FORCE.Label"}}</span>
+                    <input type="number" name="{{path}}.bonus.force.value"
+                    value="{{bonus.force.value}}"
+                    min="0" />
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.ASPECTS.CHAIR.CARACTERISTIQUES.ENDURANCE.Label"}}</span>
+                    <input type="number" name="{{path}}.bonus.endurance.value"
+                    value="{{bonus.endurance.value}}"
+                    min="0"/>
+                </label>
+            </div>
+
+            <div class="data">
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.BONUS.ChampDeForce"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.GOLIATH.Metre"}}</span>
+                    <input type="number" name="{{path}}.bonus.cdf.value"
+                    value="{{bonus.cdf.value}}"
+                    min="0"/>
+                </label>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="data">
+                <h4>{{localize "KNIGHT.BONUS.DegatsViolence"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.GOLIATH.Metre"}}</h4>
+                <div class="inputWithLabelSpan">
+                    <span class="label">{{localize "KNIGHT.AUTRE.Degats"}}</span>
+                    <label>
+                        <input type="number" name="{{path}}.bonus.degats.value"
+                        value="{{bonus.degats.dice}}"
+                        min="0" />
+                        <span>{{localize "KNIGHT.JETS.Des-short"}}6</span>
+                    </label>
+                </div>
+                <div class="inputWithLabelSpan">
+                    <span class="label">{{localize "KNIGHT.AUTRE.Violence"}}</span>
+                    <label>
+                        <input type="number" name="{{path}}.bonus.violence.value"
+                        value="{{bonus.violence.dice}}"
+                        min="0" />
+                        <span>{{localize "KNIGHT.JETS.Des-short"}}6</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="data">
+                <h4>{{localize "KNIGHT.MALUS.DefenseReaction"}} / {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.GOLIATH.Metre"}}</h4>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Defense"}}</span>
+                    <input type="number" name="{{path}}.malus.defense.value"
+                    value="{{malus.defense.value}}"
+                    min="0"/>
+                </label>
+                <label class="inputWithLabel">
+                    <span class="label">{{localize "KNIGHT.LATERAL.Reaction"}}</span>
+                    <input type="number" name="{{path}}.malus.reaction.value"
+                    value="{{malus.reaction.value}}"
+                    min="0"/>
+                </label>
+            </div>
+
+            <div class="data">
+                {{~> knight.item.btnToggle
+                    value=armesRack.active
+                    path="capacites.selected.goliath.armesRack.active"
+                    localize="KNIGHT.ITEMS.ARMURE.CAPACITES.GOLIATH.IsArmesRack"
+                }}
+
+                <label class="inputWithLabel forceSimple" style="{{ifThen armesRack.active '' 'display:none;'}}">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.GOLIATH.ArmesRack"}} :</span>
+                    <input type="number" name="{{path}}.armesRack.value"
+                    value="{{armesRack.value}}"
+                    min="0"
+                    max="{{taille.max}}"/>
+                </label>
+            </div>
+        </div>
+    </fieldset>
+</div>

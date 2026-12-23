@@ -1,0 +1,154 @@
+<div class="liste">
+    <h2 class="header headerInLine js-toggler">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.EVOLUTIONS.Label"}}
+        {{log 1.value}}
+        <label>
+            <input type="number"  name="system.evolutions.special.longbow.1.value" value="{{1.value}}" min="0" data-key="{{key}}" />
+            <span>{{localize "KNIGHT.AUTRE.PointGloire-short"}}</span>
+        </label>
+    </h2>
+
+    {{editor 1.description target=(whatTargetLongbow num=1) button=true owner="../owner" editable="../editable"}}
+
+    <div class="mainData">
+        <div class="data">
+            <h4 class="header">
+                {{~> knight.jsToggle inverted=true}}
+                {{@root/item/system/capacites/selected/longbow/label}}
+            </h4>
+            <div class="blockSecondaire">
+                <h4 class="noSeparationBottom">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Liste1"}}</h4>
+                {{~> knight.armure.capacites.common.effects
+                    liste=1.effets.liste1.liste
+                    type='longbow_liste1'
+                    path="evolutions.special.longbow.1.effets.liste1"}}
+                <h4 class="separation noSeparationBottom">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Liste2"}}</h4>
+                {{~> knight.armure.capacites.common.effects
+                    liste=1.effets.liste2.liste
+                    type='longbow_liste2'
+                    path="evolutions.special.longbow.1.effets.liste2"}}
+                <h4 class="separation noSeparationBottom">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Liste3"}}</h4>
+                <button type="action" class="{{#if 1.effets.liste3.acces}}selected{{/if}}"
+                data-type="liste3" data-key="longbow" data-subtype="effets" data-evolutionspecial="1" data-name="acces" data-value="{{1.effets.liste3.acces}}"
+                >
+                    {{1.effets.liste3.label}}
+                </button>
+                {{~> knight.armure.capacites.common.effects
+                    liste=1.effets.liste3.liste
+                    type='longbow_liste3'
+                    path="evolutions.special.longbow.1.effets.liste3"}}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="liste">
+    <h2 class="header headerInLine js-toggler">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.EVOLUTIONS.Label"}}
+
+        <label>
+            <input type="number"  name="system.evolutions.special.longbow.2.value" value="{{2.value}}" min="0" data-key="{{key}}" />
+            <span>{{localize "KNIGHT.AUTRE.PointGloire-short"}}</span>
+        </label>
+    </h2>
+
+    {{editor 2.description target=(whatTargetLongbow num=2) button=true owner="../owner" editable="../editable"}}
+
+    <div class="mainData">
+        <div class="data">
+            <h4 class="header">
+                {{~> knight.jsToggle inverted=true}}
+                {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.Label"}}
+            </h4>
+            <h4>{{localize "KNIGHT.AUTRE.Degats"}}</h4>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.DEGATS.Min"}}</span>
+                <input type="number"  name="system.evolutions.special.longbow.2.degats.min" value="{{2.degats.min}}"
+                />
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.DEGATS.Max"}}</span>
+                <input type="number"  name="system.evolutions.special.longbow.2.degats.max" value="{{2.degats.max}}"
+                />
+            </label>
+            <h4 class="separation noSeparationBottom">{{localize "KNIGHT.AUTRE.Violence"}}</h4>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.VIOLENCE.Min"}}</span>
+                <input type="number"  name="system.evolutions.special.longbow.2.violence.min" value="{{2.violence.min}}"
+                />
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.VIOLENCE.Max"}}</span>
+                <input type="number"  name="system.evolutions.special.longbow.2.violence.max" value="{{2.violence.max}}"
+                />
+            </label>
+        </div>
+    </div>
+</div>
+
+<div class="liste">
+    <h2 class="header headerInLine js-toggler">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.EVOLUTIONS.Label"}}
+
+        <label>
+            <input type="number"  name="system.evolutions.special.longbow.3.value" value="{{3.value}}" min="0" data-key="{{key}}" />
+            <span>{{localize "KNIGHT.AUTRE.PointGloire-short"}}</span>
+        </label>
+    </h2>
+
+    {{editor 3.description target=(whatTargetLongbow num=3) button=true owner="../owner" editable="../editable"}}
+
+    <div class="mainData">
+        <div class="data">
+            <h4 class="header">
+                {{~> knight.jsToggle inverted=true}}
+                {{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.Label"}}
+            </h4>
+            <h4 class="noSeparationBottom">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Base"}}</h4>
+            {{~> knight.armure.capacites.common.effects
+                liste=3.effets.base.liste
+                type='longbow_base'
+                path="evolutions.special.longbow.3.effets.base"}}
+        </div>
+    </div>
+</div>
+
+<div class="liste">
+    <h2 class="header headerInLine js-toggler">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.EVOLUTIONS.Label"}}
+
+        <label>
+            <input type="number"  name="system.evolutions.special.longbow.4.value" value="{{4.value}}" min="0" data-key="{{key}}" />
+            <span>{{localize "KNIGHT.AUTRE.PointGloire-short"}}</span>
+        </label>
+    </h2>
+
+    {{editor 4.description target=(whatTargetLongbow num=4) button=true owner="../owner" editable="../editable"}}
+
+    <div class="mainData">
+        <div class="data">
+            <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Liste1"}}</h4>
+            <label class="inputWithLabel borderBottom">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Cout"}}</span>
+                <input type="number"  name="system.evolutions.special.longbow.4.effets.liste1.energie" value="{{4.effets.liste1.energie}}"
+                />
+            </label>
+            <h4 class="separation noSeparationBottom">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Liste2"}}</h4>
+            <label class="inputWithLabel borderBottom">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Cout"}}</span>
+                <input type="number"  name="system.evolutions.special.longbow.4.effets.liste2.energie" value="{{4.effets.liste2.energie}}"
+                />
+            </label>
+            <h4 class="separation noSeparationBottom">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Liste3"}}</h4>
+            <label class="inputWithLabel borderBottom">
+                    <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.LONGBOW.EFFETS.Cout"}}</span>
+                <input type="number"  name="system.evolutions.special.longbow.4.effets.liste3.energie" value="{{4.effets.liste3.energie}}"
+                />
+            </label>
+        </div>
+    </div>
+</div>

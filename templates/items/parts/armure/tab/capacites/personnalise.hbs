@@ -1,0 +1,14 @@
+<div class="dataCapacity personnalise">
+    {{~> knight.armure.capacites.parts.header
+        path=(concat "capacites.selected.personnalise." id)
+        special=id
+        label=label
+    }}
+
+    {{~> knight.armure.capacites.parts.description
+        field=(getProperty @root (concat "systemFields.capacites.fields.selected.fields.personnalise.element.fields.description"))
+        path=(concat "capacites.selected.personnalise." id)
+        value=description
+        enriched=(getProperty @root (concat "enrichedCapacites.personnalise." id))
+    }}
+</div>

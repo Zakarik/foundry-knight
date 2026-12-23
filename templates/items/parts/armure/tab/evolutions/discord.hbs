@@ -1,0 +1,70 @@
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{@root/item/system/capacites/selected/discord/label}}
+    </h4>
+    <h4>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.DISCORD.Tour"}}</h4>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.LATERAL.Flux"}}</span>
+        <input type="number"  name="{{path}}.tour.flux" value="{{tour.flux}}"
+
+        />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+        <input type="number"  name="{{path}}.tour.energie" value="{{tour.energie}}"
+
+        />
+    </label>
+    <label class="selectWithLabel">
+        <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+        <select name="{{path}}.tour.activation" >
+            {{selectOptions (getList 'activationsimple') selected=tour.activation localize=true}}
+        </select>
+    </label>
+    <div class="textareaWithLabel">
+        <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+        <textarea data-capacite="discord" data-type="dureeTour" data-min="50" data-key="{{key}}" data-evolution="true" style="height:{{textarea.dureeTour}}px;" name="{{path}}.tour.duree" >{{tour.duree}}</textarea>
+    </div>
+    <h4 class="separation">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.DISCORD.Scene"}}</h4>
+    <label class="inputWithLabel noSeparation">
+        <span class="label">{{localize "KNIGHT.LATERAL.Flux"}}</span>
+        <input type="number"  name="{{path}}.scene.flux" value="{{scene.flux}}"
+
+        />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.LATERAL.Energie"}}</span>
+        <input type="number"  name="{{path}}.scene.energie" value="{{scene.energie}}"
+
+        />
+    </label>
+    <label class="selectWithLabel">
+        <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+        <select name="{{path}}.scene.activation" >
+            {{selectOptions (getList 'activationsimple') selected=scene.activation localize=true}}
+        </select>
+    </label>
+    <div class="textareaWithLabel">
+        <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+        <textarea data-capacite="discord" data-type="dureeScene" data-min="50" data-key="{{key}}" data-evolution="true" style="height:{{textarea.dureeTour}}px;" name="{{path}}.scene.duree" >{{scene.duree}}</textarea>
+    </div>
+    <label class="inputWithLabel separation">
+        <span class="label">{{localize "KNIGHT.MALUS.Actions"}}</span>
+        <input type="number"  name="{{path}}.malus.actions" value="{{malus.actions}}"
+
+        />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.MALUS.Reaction"}}</span>
+        <input type="number"  name="{{path}}.malus.reaction" value="{{malus.reaction}}"
+
+        />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.MALUS.Defense"}}</span>
+        <input type="number"  name="{{path}}.malus.defense" value="{{malus.defense}}"
+
+        />
+    </label>
+</div>

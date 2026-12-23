@@ -1,6 +1,7 @@
 import { fields } from "../../../utils/field-builder.mjs";
+import ArmureSpecialListe from "./armure-special-liste.mjs";
 
-export class ArmureSpecialDataModel extends foundry.abstract.DataModel {
+export class ArmureSpecialDataModel extends ArmureSpecialListe(foundry.abstract.DataModel) {
   static get base() {
     return [
       "schema",

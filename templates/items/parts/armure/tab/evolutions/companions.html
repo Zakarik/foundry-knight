@@ -1,0 +1,153 @@
+<div class="liste">
+    <h2 class="header headerInLine js-toggler">
+        {{~> knight.jsToggle inverted=true}}
+        {{localize "KNIGHT.ITEMS.ARMURE.EVOLUTIONS.LabelParPaliers"}}
+
+        <label>
+            <input type="number"  name="system.evolutions.special.companions.value" value="{{value}}" min="0" data-key="{{key}}" />
+            <span>{{localize "KNIGHT.AUTRE.PointGloire-short"}}</span>
+        </label>
+    </h2>
+
+    {{editor description target=(whatTargetES) button=true owner="../owner" editable="../editable"}}
+
+    <div class="mainData">
+        <div class="data">
+            <h4 class="header">
+                {{~> knight.jsToggle inverted=true}}
+                {{@root/item/system/capacites/selected/companions/label}}
+            </h4>
+            <h4>{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.ENERGIE.Base"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.energie.base"
+                value="{{evolutions.energie.base}}"
+                min="0"
+                />
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.ENERGIE.Prolonger"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.energie.prolonger"
+                value="{{evolutions.energie.prolonger}}"
+                min="0"
+                />
+            </label>
+            <label class="inputWithLabel separation">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.ADistribuer"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.adistribuer"
+                value="{{evolutions.adistribuer}}"
+                min="0"
+                />
+            </label>
+            <label class="selectWithLabel separation">
+                <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+                <select name="system.evolutions.special.companions.evolutions.scene.activation">
+                    {{selectOptions (getList 'activation3sec') selected=evolutions.activation localize=true}}
+                </select>
+            </label>
+            <div class="textareaWithLabel">
+                <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+                <textarea data-capacite="companions" data-type="duree" data-min="50" data-special="true" data-evolution="true" style="height:{{evolutions.textarea.duree}}px;" name="system.evolutions.special.companions.evolutions.duree">{{evolutions.duree}}</textarea>
+            </div>
+        </div>
+
+        <div class="data">
+            <h4 class="header">
+                <i class="far fa-plus-square"></i>
+                <span>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.LION.CEvolutions"}}</span>
+            </h4>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.AspectsRepartir"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.lion.aspects.value"
+                value="{{evolutions.lion.aspects.value}}"
+                min="0" />
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.AspectsRepartirMax"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.lion.aspects.max"
+                value="{{evolutions.lion.aspects.max}}"
+                min="0" />
+            </label>
+            <label class="inputWithLabel separation">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.AspectsExceptionnelsRepartir"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.lion.ae"
+                value="{{evolutions.lion.ae}}"
+                min="0" />
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.LION.BonusPointgloire"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.lion.pg"
+                value="{{evolutions.lion.pg}}"
+                min="0" />
+            </label>
+        </div>
+
+        <div class="data">
+            <h4 class="header">
+                <i class="far fa-plus-square"></i>
+                <span>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.WOLF.CEvolutions"}}</span>
+            </h4>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.AspectsRepartir"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.wolf.aspects.value"
+                value="{{evolutions.wolf.aspects.value}}"
+                min="0" />
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.AspectsRepartirMax"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.wolf.aspects.max"
+                value="{{evolutions.wolf.aspects.max}}"
+                min="0" />
+            </label>
+            <label class="inputWithLabel separation">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.AspectsExceptionnelsRepartir"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.wolf.ae"
+                value="{{evolutions.wolf.ae}}"
+                min="0" />
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.WOLF.BonusRepartir"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.wolf.bonus"
+                value="{{evolutions.wolf.bonus}}"
+                min="0" />
+            </label>
+        </div>
+
+        <div class="data">
+            <h4 class="header">
+                <i class="far fa-plus-square"></i>
+                <span>{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.CROW.CEvolutions"}}</span>
+            </h4>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.AspectsRepartir"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.crow.aspects.value"
+                value="{{evolutions.crow.aspects.value}}"
+                min="0" />
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.AspectsRepartirMax"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.crow.aspects.max"
+                value="{{evolutions.crow.aspects.max}}"
+                min="0" />
+            </label>
+            <label class="inputWithLabel separation">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.CROW.Cohesion"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.crow.cohesion"
+                value="{{evolutions.crow.cohesion}}"
+                min="0" />
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.CROW.Debordement"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.crow.debordement"
+                value="{{evolutions.crow.debordement}}"
+                min="0" />
+            </label>
+            <label class="inputWithLabel">
+                <span class="label">{{localize "KNIGHT.ITEMS.ARMURE.CAPACITES.COMPANIONS.CROW.ChampDeForce"}}</span>
+                <input type="number"  name="system.evolutions.special.companions.evolutions.crow.cdf"
+                value="{{evolutions.crow.cdf}}"
+                min="0" />
+            </label>
+        </div>
+    </div>
+</div>

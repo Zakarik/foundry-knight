@@ -12,6 +12,7 @@ form.item.armure section.window-content {
   @import "./parts/description";
   @import "../../parts/nav";
   @import "./parts/capacites";
+  @import "./parts/evolutions";
 
   nav {
     grid-column: 1 / 3;

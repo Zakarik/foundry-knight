@@ -1426,16 +1426,65 @@ export const RegisterHandlebars = function () {
     // Sécurité si listCapacity n'est pas défini
     if (!listCapacity) return [];
 
+    const isValid = (v) => v && typeof v === "object" && !foundry.utils.isEmpty(v);
+
+    return Object.entries(listCapacity)
+      .filter(([, capacity]) => isValid(capacity))
+      .flatMap(([name, capacity]) => {
+        if (name === "personnalise") {
+          // Chaque entrée du TypedObject rejoint la liste principale
+          return Object.entries(capacity)
+            .filter(([, entry]) => isValid(entry))
+            .map(([key, entry]) => ({ ...entry, id: key, personnalise: true }));
+        }
+        return [{ ...capacity, id: name, personnalise: false }];
+      })
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  });
+
+  Handlebars.registerHelper("prepareArmorEvolutions", function (listCapacity, index) {
+    // Sécurité si listCapacity n'est pas défini
+    if (!listCapacity) return [];
+
+    const isValid = (v) => v && typeof v === "object" && !foundry.utils.isEmpty(v);
+
     return (
       Object.entries(listCapacity)
-        // Filtre pour ne garder que les capacités valides / cochées
-        .filter(([name, capacity]) => capacity)
-        // Tri basé sur la propriété 'order' de la valeur
-        .sort(([nameA, capacityA], [nameB, capacityB]) => capacityA.order - capacityB.order)
-        // On transforme en tableau d'objets pour que Handlebars l'affiche dans le bon ordre
-        .map(([name, capacity]) => {
-          return { id: name, ...capacity };
-        })
+        // On retire "personnalise" et les entrées vides ou nulles
+        .filter(([name, capacity]) => name !== "personnalise" && isValid(capacity))
+        .map(([name, capacity]) => ({ ...capacity, id: name, personnalise: false, index }))
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
     );
+  });
+
+  Handlebars.registerHelper("splitColumns", function (list, cols = 2) {
+    if (typeof cols !== "number") cols = 2; // Handlebars passe son objet options en dernier argument
+    const out = Array.from({ length: cols }, () => []);
+    (list ?? []).forEach((item, i) => out[i % cols].push(item));
+    return out;
+  });
+
+  Handlebars.registerHelper("previousValue", function (liste, key, prop) {
+    // Handlebars ajoute son objet options en dernier argument : si prop est absent, on prend "value"
+    if (typeof prop !== "string") prop = "value";
+
+    const k = Number(key);
+    if (!liste || !Number.isFinite(k) || k <= 0) return 0;
+
+    return Number(liste[k - 1]?.[prop]) || 0;
+  });
+
+  Handlebars.registerHelper("nextValue", function (liste, key, prop) {
+    // Si prop est absent, Handlebars passe son objet options à la place : on prend "value"
+    if (typeof prop !== "string") prop = "value";
+
+    const k = Number(key);
+    if (!liste || !Number.isFinite(k)) return null;
+
+    const next = liste[k + 1];
+    if (!next) return null; // Pas d'entrée suivante : pas de max
+
+    const v = Number(next[prop]);
+    return Number.isFinite(v) ? v : null;
   });
 };

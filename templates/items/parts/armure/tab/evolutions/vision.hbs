@@ -1,0 +1,31 @@
+<div class="data">
+    <h4 class="header">
+        {{~> knight.jsToggle inverted=true}}
+        {{@root/item/system/capacites/selected/vision/label}}
+    </h4>
+    <h4>{{localize "KNIGHT.LATERAL.Energie"}}</h4>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.AUTRE.Minimum"}}</span>
+        <input type="text" name="{{path}}.energie.min" value="{{energie.min}}"
+
+        />
+    </label>
+    <label class="inputWithLabel">
+        <span class="label">{{localize "KNIGHT.AUTRE.Maximum"}}</span>
+        <input type="text" name="{{path}}.energie.max" value="{{energie.max}}"
+
+        />
+    </label>
+    <label class="selectWithLabel separation">
+        <span class="label">{{localize "KNIGHT.ACTIVATION.Label"}}</span>
+        <select name="{{path}}.activation" >
+            {{selectOptions (getList 'activationsimple') selected=activation localize=true}}
+        </select>
+    </label>
+    <div class="textareaWithLabel">
+        <span class="label">{{localize "KNIGHT.DUREE.Label"}}</span>
+        <textarea name="{{path}}.duree"
+        data-capacite="vision" data-type="duree" data-min="50" data-evolution="true" data-key="{{key}}" style="height:{{textarea.duree}}px;"
+        >{{duree}}</textarea>
+    </div>
+</div>

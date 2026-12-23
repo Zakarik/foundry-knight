@@ -848,6 +848,53 @@ $news: #00ffcc44;
   }
 }
 
+@mixin diceWithBonus() {
+  div.diceWithBonus {
+    display: grid;
+    grid-template-columns: 24px max-content 24px 10px 24px;
+    background: $black;
+    justify-content: center;
+
+    span {
+      display: grid;
+
+      &.dice,
+      &.bonus {
+        width: 100%;
+        text-align: center;
+        line-height: 23px;
+        background: transparent;
+        text-transform: uppercase;
+        align-items: center;
+      }
+    }
+
+    input {
+      height: 100%;
+      width: 100%;
+      background: transparent;
+      border: 0px;
+      border-radius: 0px;
+      color: $white;
+      padding: 0px;
+
+      &:first-of-type {
+        text-align: right;
+      }
+
+      &:nth-of-type(2) {
+        text-align: center;
+      }
+
+      &:last-of-type {
+        text-align: left;
+      }
+    }
+
+    @content;
+  }
+}
+
 @mixin diceWithLabel() {
   div.diceWithLabel {
     display: grid;
@@ -925,7 +972,7 @@ $news: #00ffcc44;
       &.dice {
         width: 100%;
         text-align: left;
-        line-height: 23px;
+        line-height: 21px;
         background: transparent;
         text-transform: uppercase;
         align-items: center;
@@ -1237,6 +1284,12 @@ $news: #00ffcc44;
       overflow: unset;
       padding-left: 5px;
       padding-right: 5px;
+    }
+
+    &.active {
+      div.editor-content {
+        overflow: auto;
+      }
     }
 
     @content;
