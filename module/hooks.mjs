@@ -417,6 +417,12 @@ export default class HooksKnight {
                     || resilience > 0
                     || false;
 
+                const isBande = actor.type === "bande" ? true : false;
+                const lessThan10Chair =
+                  actor?.system?.aspects?.chair?.value >= 10 ? false : true;
+                const fureur = effects.fureur || 0;
+                let diversDmg = false;
+
                 if(surprise && !alreadySurprise) {
                     if(effects?.revetementomega) dmg += parseInt(effects.revetementomega);
                     if(effects?.assassin) dmg += parseInt(effects?.assassin ?? 0);
@@ -430,6 +436,8 @@ export default class HooksKnight {
                 let damageTotal = parseInt(dmg, 10) + parseInt(dmgBonus, 10);
                 let damagesLeft = damageTotal;
                 let chatMessage = '';
+
+                if (fureur && isBande && !lessThan10Chair) diversDmg = true;
 
                 // Check if the target is still alive
                 if (sante === 0 && armor === 0) {
@@ -534,7 +542,7 @@ export default class HooksKnight {
                 }
 
                 // Check if the damages are enough to do at least 1 damage
-                if (damagesLeft < 1 && resilienceDmg < 1) {
+                if (damagesLeft < 1 && resilienceDmg < 1 && !diversDmg) {
                     chatMessage += `<p><b>${game.i18n.localize('KNIGHT.JETS.DEGATSAUTO.NoDamageOnTarget')}.</b></p>`;
                     ChatMessage.create({
                         user: game.user._id,
@@ -604,7 +612,7 @@ export default class HooksKnight {
                 // ################
                 // Damages on sante
                 // ################
-                if (sante > 0 && damagesLeft > 0 && dmgZone.sante) {
+                if (sante > 0 && (damagesLeft > 0 || diversDmg) && dmgZone.sante) {
                     let santeLessBonuses = sante;
 
                     // Do meurtrier damages
@@ -624,17 +632,16 @@ export default class HooksKnight {
                     }
 
                     // PNJ is a bande
-                    if (actor.type === "bande") {
+                      if (isBande) {
                         // Do fureur damages
-                        const fureur = effects.fureur || 0;
-                        if (fureur > 0 && actor?.system?.aspects?.chair?.value >= 10) {
-                            if (sante > fureur) {
-                                santeLessBonuses -= fureur;
-                                santeDmg += fureur;
-                            } else {
-                                santeLessBonuses = 0
-                                santeDmg += sante;
-                            }
+                        if (fureur && !lessThan10Chair) {
+                          if (sante > fureur) {
+                            santeLessBonuses -= fureur;
+                            santeDmg += fureur;
+                          } else {
+                            santeLessBonuses = 0;
+                            santeDmg += sante;
+                          }
                         }
 
                         // Do ultraviolence damages
