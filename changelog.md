@@ -1,8 +1,14 @@
-## v3.58.38
+## v3.58.39
 
 ### Bugfix
 
 - Application du même correctif q'en v3.57.36.
+
+## v3.58.38
+
+### Bugfix
+
+- Correction d'un bug n'affichant plus les modules du Companions de type Lion.
 
 ## v3.58.37
 
