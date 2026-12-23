@@ -1,3 +1,9 @@
+## v3.58.38
+
+### Bugfix
+
+- Application du même correctif q'en v3.57.36.
+
 ## v3.58.37
 
 ### Bugfix
@@ -220,6 +226,12 @@
 
 - Compatibilité avec la V14 de Foundry.
 - Retrait de la compatibilité avec la V12 de Foundry.
+
+## v3.57.36
+
+### Bugfix
+
+- Correction d'un bug ne prenant pas en compte Fureur.
 
 ## v3.57.35
 
