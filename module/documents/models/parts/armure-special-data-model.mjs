@@ -2,6 +2,21 @@ import { fields } from "../../../utils/field-builder.mjs";
 import ArmureSpecialListe from "./armure-special-liste.mjs";
 
 export class ArmureSpecialDataModel extends ArmureSpecialListe(foundry.abstract.DataModel) {
+  static get selectedDefinition() {
+    const selected = {};
+    for (const group of this.specialGroups) {
+      // Selon ce que renvoient tes getters : ["schema", {...}] ou un objet plat
+      const blocks = Array.isArray(group) ? group[1] : group;
+      for (const [key, def] of Object.entries(blocks)) {
+        if (key in selected) throw new Error(`Capacité en double : ${key}`);
+        const inner = Array.isArray(def) ? def[1] : def;
+        if (key === "personnalise") selected[key] = ["tObj", ["schema", inner]];
+        else selected[key] = ["schema", inner, { nullable: true, initial: null }];
+      }
+    }
+    return selected;
+  }
+
   static get base() {
     return [
       "schema",
@@ -517,7 +532,7 @@ export class ArmureSpecialDataModel extends ArmureSpecialListe(foundry.abstract.
     return {
       actuel: ["str", { initial: "personnalise" }],
       liste: ["obj", {}],
-      selected: ["obj", {}],
+      selected: ["schema", this.selectedDefinition],
       base: this.base,
       c2038: this.c2038,
       c2038Sorcerer: this.c2038Sorcerer,

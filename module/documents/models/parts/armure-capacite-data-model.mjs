@@ -156,7 +156,7 @@ export class ArmureCapaciteDataModel extends ArmureCapaciteListe(foundry.abstrac
 
   #prepareListe() {
     const exclusions = this.listSelected;
-    const liste = this.listCategory
+    const liste = this.listCapaciteCategory
       .map((path) => foundry.utils.getProperty(this, path))
       .filter(Boolean)
       .flatMap((data) => Object.entries(data.toObject?.() ?? data))

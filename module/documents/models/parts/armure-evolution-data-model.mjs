@@ -1,10 +1,14 @@
 import { listEffects, getAllEffects } from "../../../helpers/common.mjs";
 import { fields } from "../../../utils/field-builder.mjs";
 import ArmureCapaciteListe from "./armure-capacite-liste.mjs";
+import ArmureSpecialListe from "./armure-special-liste.mjs";
 
-export class ArmureEvolutionDataModel extends ArmureCapaciteListe(foundry.abstract.DataModel) {
+export class ArmureEvolutionDataModel extends ArmureSpecialListe(
+  ArmureCapaciteListe(foundry.abstract.DataModel),
+) {
   static get baseDefinition() {
-    const liste = {};
+    const listeCapacity = {};
+    const listeSpecial = {};
 
     // ["schema", {...}, opts?] -> {...} ; objet plat -> lui-même
     const unwrap = (def) => (Array.isArray(def) ? def[1] : def);
@@ -16,11 +20,26 @@ export class ArmureEvolutionDataModel extends ArmureCapaciteListe(foundry.abstra
         const evolutions = unwrap(def)?.evolutions;
         if (!evolutions) continue; // pas d'évolutions pour cette capacité
 
-        if (key in liste) throw new Error(`Évolution en double : ${key}`);
+        if (key in listeCapacity) throw new Error(`Évolution en double : ${key}`);
 
         const inner = unwrap(evolutions);
-        if (key === "personnalise") liste[key] = ["tObj", ["schema", inner]];
-        else liste[key] = ["schema", inner, { nullable: true, initial: null }];
+        if (key === "personnalise") listeCapacity[key] = ["tObj", ["schema", inner]];
+        else listeCapacity[key] = ["schema", inner, { nullable: true, initial: null }];
+      }
+    }
+
+    for (const group of this.specialGroups) {
+      const blocks = unwrap(group);
+
+      for (const [key, def] of Object.entries(blocks ?? {})) {
+        const evolutions = unwrap(def)?.evolutions;
+        if (!evolutions) continue; // pas d'évolutions pour cette capacité
+
+        if (key in listeSpecial) throw new Error(`Évolution en double : ${key}`);
+
+        const inner = unwrap(evolutions);
+        if (key === "personnalise") listeSpecial[key] = ["tObj", ["schema", inner]];
+        else listeSpecial[key] = ["schema", inner, { nullable: true, initial: null }];
       }
     }
 
@@ -31,7 +50,7 @@ export class ArmureEvolutionDataModel extends ArmureCapaciteListe(foundry.abstra
         [
           "schema",
           {
-            capacites: ["schema", liste],
+            capacites: ["schema", listeCapacity],
             data: [
               "schema",
               {
@@ -41,7 +60,7 @@ export class ArmureEvolutionDataModel extends ArmureCapaciteListe(foundry.abstra
               },
             ],
             description: ["html", { initial: "" }],
-            special: ["schema", {}],
+            special: ["schema", listeSpecial],
             value: ["num", { initial: 0, nullable: false, integer: true }],
           },
         ],

@@ -255,12 +255,9 @@ export class ArmureSheet extends EffectsMixin(BaseItemSheet) {
       ? this.item.system.capacites.listSelected
       : [...new Set([...this.item.system.capacites.listSelected, capacity])];
 
-    /* Ancien flux à deux updates :
-    await this.item.update(update);
-    await this.item.update(this.prepareDataEvolutions());
-    */
     await this.item.update({
       ...update,
+      ...this.prepareDataSpecial(preparedData),
       ...this.prepareDataEvolutions({ capacities, selectedCapacities }),
     });
   }
@@ -499,6 +496,20 @@ export class ArmureSheet extends EffectsMixin(BaseItemSheet) {
           update[`${pathEvolutions}.${n}.capacites.${capacity}.order`] = data.order;
         }
       }
+    }
+
+    return update;
+  }
+
+  prepareDataSpecial(capacity) {
+    const specialList = capacity?.special ?? {};
+    const specialData = this.item.system.special;
+    const update = {};
+
+    for (const s in specialList) {
+      const nameSpecial = specialList[s];
+
+      update[`system.special.selected.${nameSpecial}`] = specialData[s][nameSpecial];
     }
 
     return update;
